@@ -1,7 +1,7 @@
 <!-- plan:start (generated from days.yml; edit there) -->
 # Day 29 · Raster
 
-**Sunday, November 29, 2026** · status: ✅ done
+**Sunday, November 29, 2026** · status: 📣 posted
 
 ## When Rainier's snow melted
 

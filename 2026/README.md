@@ -43,7 +43,7 @@ Mapbox basemaps go where streets, towns and water give the data its context: Lig
 - Before posting: **21** (re-render after your OSM evening).
 
 <!-- table:start -->
-**30 of 30 done** · 💡 idea 0 · 📦 data in hand 0 · ✏️ draft 0 · ✅ done 2 · 📣 posted 28
+**30 of 30 done** · 💡 idea 0 · 📦 data in hand 0 · ✏️ draft 0 · ✅ done 1 · 📣 posted 29
 
 | Day | Date | Theme | Map | Status |
 |---:|---|---|---|---|
@@ -75,6 +75,6 @@ Mapbox basemaps go where streets, towns and water give the data its context: Lig
 | 26 | Thu Nov 26 | Water | [Lake Tahoe, clear and deep](day-26-water/) | 📣 posted |
 | 27 | Fri Nov 27 | New tool | [Every building in Washington](day-27-new-tool/) | 📣 posted |
 | 28 | Sat Nov 28 | Feeling | [Did you feel it? Nisqually, 2001](day-28-feeling/) | 📣 posted |
-| 29 | Sun Nov 29 | Raster | [When Rainier's snow melted](day-29-raster/) | ✅ done |
+| 29 | Sun Nov 29 | Raster | [When Rainier's snow melted](day-29-raster/) | 📣 posted |
 | 30 | Mon Nov 30 | Pen & paper | [If you hit the third cattle guard](day-30-pen-and-paper/) | ✅ done |
 <!-- table:end -->

@@ -487,7 +487,7 @@ days:
         url: https://brooksgroves.com/rainier-snowpack
     tools: [Python, rasterio, STAC]
     prep: "Drafted. No login needed: Sentinel-2 comes from AWS open data, SNOTEL from the tracker's own archive."
-    status: done
+    status: posted
     hashtags: "#MountRainier #snowpack"
     deeper:
       - name: "STORM CHASER: Rainier snowpack, live"
