@@ -8,8 +8,8 @@
   "idea": 0,
   "data": 0,
   "draft": 0,
-  "done": 1,
-  "posted": 29
+  "done": 0,
+  "posted": 30
  },
  "days": [
   {
@@ -1213,7 +1213,7 @@
    "theme": "Pen & paper",
    "title": "If you hit the third cattle guard",
    "pitch": "The hot-spring napkin from my memoir, redrawn by hand in bar ink on a cocktail napkin: the springs from Bridgeport to Long Valley and the roads between them, with directions counted in cattle guards, not miles. Drawn from memory, like the original.",
-   "status": "done",
+   "status": "posted",
    "tools": [
     "Pen",
     "a cocktail napkin",
