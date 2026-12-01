@@ -1,0 +1,21 @@
+30 maps in 30 days: my #30DayMapChallenge 2026 is a wrap. 🗺️
+
+Every day in November, one new map on the challenge's daily theme. Some were serious, some were for fun, and all were built from open data. Here's what the month turned into:
+
+🛰️ Remote sensing: Sentinel-2 imagery pulled through a STAC catalog to track when Mount Rainier's snow melted, ESA WorldCover from Microsoft Planetary Computer, and NASA Black Marble for Great Basin's dark skies.
+🌋 Earthquakes and terrain: USGS ComCat earthquake catalogs clustered with DBSCAN, a GDAL viewshed showing where Rainier can be seen from, the inside of Kīlauea, and the Beast Quake drawn from raw seismometer traces with ObsPy.
+💧 Hydrology: USGS NLDI network navigation to follow a raindrop downstream and map every stream that reaches Modesto, plus Lake Tahoe's depth and 50+ years of clarity readings.
+🧮 Big data, made simple: every building in Washington from Overture Maps, queried with DuckDB spatial, and GBIF kangaroo rat records binned into H3 hexagons.
+🌐 Web maps and projections: an interactive MapLibre GL JS map, Mapbox basemaps, and an azimuthal "world from Groveland" built with pyproj.
+🤖 New workflows: a ten-minute map made by driving QGIS through an AI assistant (MCP), and a map made only by prompting, which came out the 1970s way, as a FORTRAN line-printer map.
+⚙️ Automation: a GitHub Actions pipeline published and posted each day's map on schedule, all driven from a single plan file.
+✏️ And for Day 30, a pen and a bar napkin, because some maps just have to be drawn by hand.
+
+Python and the geospatial stack (geopandas, rasterio, GDAL, matplotlib) did most of the work, on 25 of the 30 days, with more than 40 open data sources from USGS, NASA, ESA, the Census Bureau, OpenStreetMap, GBIF and more.
+
+A big thank you to the organizers of the #30DayMapChallenge and to this year's sponsor, Mapbox, and to everyone who cheered along.
+
+All thirty maps, with the stories and data behind them:
+https://brooksgroves.com/blog/30daymapchallenge-2026.html
+
+#GIS #Cartography #DataVisualization #RemoteSensing #Python #OpenData #Geospatial

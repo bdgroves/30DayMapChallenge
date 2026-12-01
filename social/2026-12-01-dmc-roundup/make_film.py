@@ -1,6 +1,7 @@
 """Round-up film: all thirty 2026 maps, one after another, landing on the grid image.
 
-    python social/2026-12-01-dmc-roundup/make_film.py
+    python social/2026-12-01-dmc-roundup/make_film.py          # film.mp4
+    python social/2026-12-01-dmc-roundup/make_film.py --gif    # roundup.gif for LinkedIn
 
 Reads 2026/days.json and each day's out/crop.jpg (or map.png), writes film.mp4 next to this file
 (1080x1080, 24 fps, ~29 s, no sound). Needs Pillow and ffmpeg.
@@ -11,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 Y = HERE.parents[1] / "2026"
+GIF = "--gif" in sys.argv          # GIF: no push-in (keeps the file small), 600 px, 12 fps
 S, FPS = 1080, 24
 CREAM, INK, GREEN, MUTED = (245, 241, 234), (26, 24, 22), (45, 90, 61), (110, 104, 96)
 GF = Path("/usr/share/fonts/truetype/google-fonts")
@@ -76,7 +78,7 @@ for day in days:
     src.thumbnail((1400, 1400), Image.LANCZOS)
     for i in range(PER):
         im = base(); d = ImageDraw.Draw(im)
-        m, xy = fit(src, MAP_BOX, 1 + 0.06 * i / PER)
+        m, xy = fit(src, MAP_BOX, 1 + (0 if GIF else 0.06) * i / PER)
         im.paste(m, xy)
         d.rectangle([40, 884, 40 + 132, 884 + 84], fill=INK)
         d.text((40 + 66, 884 + 42), f"{n:02d}", font=MONO(62), fill=CREAM, anchor="mm")
@@ -101,9 +103,14 @@ for i in range(OUT):
 frames += [grid] * int(3.0 * FPS)
 
 out = HERE / "film.mp4"
+if GIF:
+    out = HERE / "roundup.gif"
+    frames = frames[::2]
+enc = (["-vf", "scale=600:600:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];"
+         "[b][p]paletteuse=dither=none:diff_mode=rectangle", "-loop", "0"] if GIF else
+       ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart"])
 p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                      "-s", f"{S}x{S}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                      "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
+                      "-s", f"{S}x{S}", "-r", str(FPS // 2 if GIF else FPS), "-i", "-", *enc, str(out)],
                      stdin=subprocess.PIPE)
 for f in frames:
     p.stdin.write(f.tobytes())
