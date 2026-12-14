@@ -3,7 +3,11 @@
     python social/post_one_off.py social/<folder> [--only x|bluesky] [--dry-run]
 
 The folder holds text_x.txt, text_bsky.txt (optional; defaults to text_x.txt), film.mp4,
-alt.txt, fallback.jpg, fallback_alt.txt. Results go to <folder>/posted.json; a platform
+alt.txt, fallback.jpg, fallback_alt.txt.
+
+Link-card mode: put card.json in the folder ({"url", "title", "description"}) and the post
+shares the web page itself instead of attaching a picture. X builds the card from the page's
+own preview tags; Bluesky gets an external embed with fallback.jpg as the card picture. Results go to <folder>/posted.json; a platform
 already listed there is skipped, so a rerun never double-posts.
 """
 import json, os, re, sys, time, argparse
@@ -16,7 +20,8 @@ F = Path(a.folder)
 rd = lambda n, d="": (F / n).read_text(encoding="utf-8").strip() if (F / n).exists() else d
 text_x = rd("text_x.txt"); text_b = rd("text_bsky.txt", text_x)
 video = (F / "film.mp4").read_bytes() if (F / "film.mp4").exists() else None
-alt = rd("alt.txt", rd("fallback_alt.txt")); still = (F / "fallback.jpg").read_bytes(); still_alt = rd("fallback_alt.txt", alt)
+alt = rd("alt.txt", rd("fallback_alt.txt")); still = (F / "fallback.jpg").read_bytes() if (F / "fallback.jpg").exists() else None; still_alt = rd("fallback_alt.txt", alt)
+card = json.loads((F / "card.json").read_text()) if (F / "card.json").exists() else None
 reply_to = rd("reply_to.txt")                     # folder of an earlier post to reply under
 parent = json.loads((F.parent / reply_to / "posted.json").read_text()) if reply_to else {}
 done_path = F / "posted.json"
@@ -74,6 +79,15 @@ def x_upload_image(data):
 
 def post_x():
     import requests
+    if card:
+        # No media: X draws the link card from the page's og/twitter tags.
+        r = requests.post("https://api.x.com/2/tweets", auth=x_auth(), timeout=60,
+                          json=dict({"text": text_x},
+                                    **({"reply": {"in_reply_to_tweet_id": parent["x"]["url"].rsplit("/", 1)[-1]}}
+                                       if parent.get("x") else {})))
+        if r.status_code >= 300:
+            raise RuntimeError(f"tweet {r.status_code}: {r.text[:400]}")
+        return f"https://x.com/i/status/{r.json()['data']['id']}", "link card"
     kind = "video"
     try:
         if video is None:
@@ -125,6 +139,14 @@ def post_bsky():
         rec = post.value
         root = rec.reply.root if getattr(rec, "reply", None) else ref
         reply = models.AppBskyFeedPost.ReplyRef(root=root, parent=ref)
+    if card:
+        from atproto import models
+        thumb = c.upload_blob(still).blob if still else None
+        embed = models.AppBskyEmbedExternal.Main(external=models.AppBskyEmbedExternal.External(
+            uri=card["url"], title=card["title"], description=card.get("description", ""), thumb=thumb))
+        res = c.send_post(text=bsky_text(text_b), embed=embed, reply_to=reply)
+        rkey = res.uri.rsplit("/", 1)[-1]
+        return f"https://bsky.app/profile/{os.environ['BSKY_HANDLE']}/post/{rkey}", "link card"
     kind = "video"
     try:
         if video is None:
