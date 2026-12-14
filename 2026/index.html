@@ -43,7 +43,18 @@ header.hero{padding:30px 0 26px;display:grid;grid-template-columns:minmax(0,1.5f
 .progress i{width:12px;height:12px;background:var(--mist)}
 .progress i.draft{background:var(--gold)} .progress i.done,.progress i.posted{background:var(--lava)} .progress i.data{background:var(--sage)}
 
-.cal{margin:28px 0 10px}
+.reel{margin:30px 0 8px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center}
+.reel .film{position:relative;background:var(--cream);border:1px solid var(--mist);aspect-ratio:1/1;overflow:hidden}
+.reel video,.reel .film img{display:block;width:100%;height:100%;object-fit:cover}
+.reel .k{font:12px var(--mono);letter-spacing:.08em;color:var(--lava);text-transform:uppercase;margin-bottom:10px}
+.reel h2{font:900 clamp(30px,4vw,48px)/1.02 var(--display);letter-spacing:-.01em;margin-bottom:14px}
+.reel p{color:var(--stone);max-width:46ch;margin-bottom:20px}
+.reel .go{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;font:13px var(--mono);letter-spacing:.04em;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn:hover{border-color:var(--lava);color:var(--lava)} .btn.main:hover{background:var(--lava);color:#fff}
+.reel .ctl{position:absolute;right:10px;bottom:10px;height:32px;padding:0 12px;font:12px var(--mono);background:rgba(28,26,22,.72);color:#fdfaf4;border:none;cursor:pointer}
+.cal{margin:28px 0 10px;scroll-margin-top:16px}
 .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;font:11px var(--mono);letter-spacing:.1em;color:var(--stone);text-transform:uppercase;margin-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .cell{position:relative;background:var(--white);border:1px solid var(--mist);min-height:210px;padding:10px 11px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px;overflow:hidden}
@@ -96,6 +107,7 @@ footer{border-top:2px solid var(--ink);padding:22px 0 40px;font:12px var(--mono)
   .cell.blank{display:none}
   .cell{min-height:200px}
   .dlg{grid-template-columns:1fr}
+  .reel{grid-template-columns:1fr;gap:20px}
 }
 </style>
 </head>
@@ -106,13 +118,27 @@ footer{border-top:2px solid var(--ink);padding:22px 0 40px;font:12px var(--mono)
   <header class="hero">
     <div>
       <h1><span>#30DayMapChallenge · November 2026</span>Thirty maps in thirty days</h1>
-      <p>One map a day on the official themes, mostly about places I know: the Sierra foothills where I grew up, Mount Rainier from my window, Nevada, and wherever geocaching has taken me. Each square fills in with its map as the month goes.</p>
+      <p>One map a day on the official themes, mostly about places I know: the Sierra foothills where I grew up, Mount Rainier from my window, Nevada, and wherever geocaching has taken me.</p>
       <div class="share" id="share-all"></div>
     </div>
     <div class="count" id="count"></div>
   </header>
 
-  <section class="cal" aria-label="November 2026">
+  <section class="reel" aria-label="The month in 29 seconds">
+    <div class="film">
+      <video id="reel" src="reel.mp4" poster="reel-poster.jpg" muted loop playsinline preload="metadata"
+        aria-label="All thirty maps, one after another, ending on a grid of the whole month"></video>
+      <button type="button" class="ctl" id="reel-ctl">Pause</button>
+    </div>
+    <div>
+      <div class="k">The whole month in 29 seconds</div>
+      <h2>Thirty maps, one after another</h2>
+      <p>Earthquakes under Rainier, every fire around Groveland, Lake Tahoe's floor, a FORTRAN line-printer map and a bar napkin to finish. Get a feel for it here, then open any day below for the full map, the data and the story behind it.</p>
+      <div class="go"><a class="btn main" href="#maps">Explore the maps ↓</a><a class="btn" href="https://brooksgroves.com/blog/30daymapchallenge-2026.html">Read the review</a></div>
+    </div>
+  </section>
+
+  <section class="cal" id="maps" aria-label="November 2026">
     <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -184,6 +210,15 @@ $('close').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname));
 $('dlg').addEventListener('click',e=>{ if(e.target===$('dlg')) $('dlg').close(); });
 load();
+// The reel plays muted on a loop, except for people who ask for less motion: they get the grid and a Play button.
+(()=>{
+  const v=$('reel'), b=$('reel-ctl'), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label=()=>b.textContent=v.paused?'Play':'Pause';
+  v.addEventListener('play',label); v.addEventListener('pause',label);
+  b.onclick=()=>v.paused?v.play():v.pause();
+  if(calm){ label(); return; }
+  v.preload='auto'; v.play().catch(label);
+})();
 </script>
 </body>
 </html>
