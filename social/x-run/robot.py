@@ -434,7 +434,13 @@ def card(c, url):
     from atproto import models
     try:
         t = requests.get(url, timeout=40).text
-        og = lambda k: html.unescape((re.search(rf'<meta[^>]+property="og:{k}"[^>]+content="([^"]*)"', t) or [0, ""])[1])
+        tags = {}
+        for m in re.findall(r"<meta\b[^>]*>", t):                   # attributes come in any order
+            at = {k.lower(): a or b for k, a, b in re.findall(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""", m)}
+            tags.setdefault(at.get("property") or at.get("name"), html.unescape(at.get("content", "")))
+        plain = re.search(r"<title[^>]*>(.*?)</title>", t, re.S)
+        tags.setdefault("og:title", html.unescape(plain[1].strip()) if plain else "")
+        og = lambda k: tags.get(f"og:{k}") or tags.get(k, "")
         pic = requests.get(og("image"), timeout=60).content if og("image") else b""
         thumb = c.upload_blob(pic).blob if 0 < len(pic) < 950_000 else None
         return models.AppBskyEmbedExternal.Main(external=models.AppBskyEmbedExternal.External(uri=url, title=og("title") or url, description=og("description"), thumb=thumb))
