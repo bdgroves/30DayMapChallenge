@@ -6,7 +6,7 @@ Posts short map clips for @bdgroves on the minute, through X's official API, and
 - `robot.py plan` checks everything. `report` reads our own posts and writes `REPORT.md`. `test ID` hands a clip to X without posting it.
 - `test_robot.py` runs the rules against a pretend X. Run it after any change.
 - Clips sit on the side branch `x-run-clips` (keep each under 95 MB). Delete the branch when the run is over.
-- The `X robot` workflow runs it. GitHub's timer runs late, so a Claude scheduled task also starts it on Tuesday and Thursday mornings, and it waits for the exact minute.
+- The `X robot` workflow runs it. GitHub's timer can run hours late, so it tries every hour from midnight on Tuesdays and Thursdays, and the first run within 5.5 hours of a post waits for the exact minute. Starting it by hand (Actions, X robot, mode go) works too.
 - No @mentions: X doesn't allow automated posts to mention people who haven't asked. Tag people by hand.
 - Costs, from X's price list on Dec 25, 2026: a clip with its link reply about 22 cents, a report about 15 cents.
 

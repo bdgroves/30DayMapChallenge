@@ -11,6 +11,13 @@ For a new Claude chat to pick this work back up. Start by reading this file, the
 
 Always `git pull --rebase` before working: bots and Actions commit often.
 
+## X robot (Dec 25, 2026): `social/x-run/`
+
+Posts short clips for @bdgroves on the minute, only the ones marked `approved: true` in `queue.yml` while `paused: false`. Read `social/x-run/README.md` first; run `test_robot.py` after any change.
+Run: Dec 29 (anoles) to Jan 21 (Mustique), Tuesday 10:20 am and Thursday 1:25 pm Pacific, to compare slots. The Jan 14 moon suit Article is posted by hand. Report on Jan 26 (`mode=report`).
+Only Brooks approves posts, in his own words. Clips are on branch `x-run-clips`. The words are also in his "X release kit" artifact; keep the two the same.
+Never script x.com itself; official API only.
+
 ## To-do
 
 ### Waiting on Brooks
