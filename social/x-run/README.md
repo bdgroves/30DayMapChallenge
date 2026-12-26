@@ -1,6 +1,8 @@
 # X robot
 
-Posts short map clips for @bdgroves on the minute, through X's official API, and only the ones Brooks has approved.
+Posts short map clips for @bdgroves on X, on the minute, then the same post on Bluesky (bdgroves.bsky.social) a minute or two later. Only the ones Brooks has approved, and only through the official APIs.
+
+If one site has trouble, the other still goes, and the next run picks up whatever is missing. state.json keeps a record for each.
 
 - `queue.yml` is the calendar: time, words, link reply, alt text. `approved: true` on a post plus `paused: false` at the top lets it go out. The robot reads this file again at the last second, so a change of mind counts right up to the minute.
 - `robot.py plan` checks everything. `report` reads our own posts and writes `REPORT.md`. `test ID` hands a clip to X without posting it.

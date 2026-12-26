@@ -1,4 +1,5 @@
 name: X robot
+# (posts to Bluesky too)
 
 # Posts the clips in social/x-run/queue.yml, on the minute, and only the ones marked approved.
 # GitHub's own timer runs hours late here (see HANDOFF, Nov 3). So it tries every hour from midnight Pacific, and the first
@@ -25,13 +26,15 @@ jobs:
         with: {sparse-checkout: "social/x-run"}
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
-      - run: pip install -q requests requests-oauthlib pyyaml
+      - run: pip install -q requests requests-oauthlib pyyaml atproto
       - name: Run
         env:
           X_API_KEY: ${{ secrets.X_API_KEY || secrets.TWITTER_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET || secrets.TWITTER_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN || secrets.TWITTER_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET || secrets.TWITTER_ACCESS_SECRET }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE || secrets.BLUESKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD || secrets.BLUESKY_APP_PASSWORD }}
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ inputs.mode || 'go' }}
           ID: ${{ inputs.id }}

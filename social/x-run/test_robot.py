@@ -1,4 +1,4 @@
-"""python social/x-run/test_robot.py : runs the robot against a pretend X. Never touches the network."""
+"""python social/x-run/test_robot.py : runs the robot against a pretend X and a pretend Bluesky. Never touches the network."""
 import json
 import tempfile
 from datetime import datetime, timedelta
@@ -18,7 +18,7 @@ class Clock(REAL):
 
 R.datetime = Clock
 R.waiting_clips = lambda: {"a.mp4", "b.mp4"}
-sent, during = [], []
+sent, during, skies = [], [], []
 
 
 def sleep(x):
@@ -32,7 +32,7 @@ R.subprocess.run = lambda *a, **k: None
 R.fetch = lambda n: n
 
 
-def world(q, now, st=None, reply_breaks=False, by_hand=None, who="bdgroves"):
+def world(q, now, st=None, reply_breaks=False, by_hand=None, who="bdgroves", x_down=False, sky_down=0):
     R.HERE = Path(tempfile.mkdtemp())
     R.STATE = R.HERE / "state.json"
     (R.HERE / "queue.yml").write_text(q)
@@ -40,11 +40,26 @@ def world(q, now, st=None, reply_breaks=False, by_hand=None, who="bdgroves"):
         R.save(st)
     clock["now"] = REAL.strptime(now, "%Y-%m-%d %H:%M").replace(tzinfo=R.PT)
     sent.clear()
+    skies.clear()
     during.clear()
     R.upload = lambda path, alt: "m-" + path
-    left = {"breaks": reply_breaks}
+    left = {"breaks": reply_breaks, "sky": sky_down}
+
+    def sky_post(q, p):
+        if left["sky"]:
+            left["sky"] -= 1
+            raise RuntimeError("clouds")
+        skies.append((clock["now"].strftime("%a %H:%M"), p["text"]))
+        return {"bsky": "at://1", "bsky_cid": "c", "bsky_by": "robot"}
+
+    def sky_reply(q, p, d):
+        skies.append((clock["now"].strftime("%a %H:%M"), p["reply"]))
+        return {"bsky_reply": "at://2"}
+    R.sky_post, R.sky_reply = sky_post, sky_reply
 
     def call(method, path, **kw):
+        if x_down:
+            raise RuntimeError("X is having a day")
         if path == "/users/me":
             return {"data": {"id": "1", "username": who, "public_metrics": {"followers_count": 642}}}
         if path.endswith("/tweets") and method == "GET":
@@ -57,8 +72,9 @@ def world(q, now, st=None, reply_breaks=False, by_hand=None, who="bdgroves"):
     R.call = call
 
 
-def cal(approved="true", paused="false", when="2026-12-29 10:20", text="Hello & lizards", extra=""):
+def cal(approved="true", paused="false", when="2026-12-29 10:20", text="Hello & lizards", extra="", sky=""):
     return f"""account: bdgroves
+{sky}
 paused: {paused}
 min_hours_between: 40
 wait_minutes: 330
@@ -90,4 +106,18 @@ world(cal(), "2026-12-29 10:20", who="someone_else"); R.go(); check("wrong accou
 world(cal(text="Hi @someone"), "2026-12-29 10:20"); R.go(); check("an @mention stops it", not sent)
 world(cal(text="see brooksgroves.com"), "2026-12-29 10:20"); R.go(); check("a link in the post stops it", not sent)
 world(cal(), "2026-12-29 10:20", st={"z": {"post": "5", "at": "2026-12-28T10:00:00-08:00"}}); R.go(); check("too soon after the last one, not posted", not sent)
+SKY = "bluesky: b.bsky.social"
+world(cal(sky=SKY), "2026-12-29 09:08"); R.go()
+check("Bluesky gets the clip and its link reply right after X", len(sent) == 2 and len(skies) == 2 and skies[0][0] == "Tue 10:20" and "https" in skies[1][1])
+R.go(); check("a second run doubles nothing anywhere", len(sent) == 2 and len(skies) == 2)
+world(cal(), "2026-12-29 09:08"); R.go(); check("no Bluesky account named, nothing goes there", len(sent) == 2 and not skies)
+world(cal(sky=SKY).replace("alt: \"alt\"", "alt: \"alt\", bluesky: false"), "2026-12-29 10:20"); R.go(); check("one post can skip Bluesky", len(sent) == 2 and not skies)
+world(cal(sky=SKY, approved="false"), "2026-12-29 10:20"); R.go(); check("not approved, not on Bluesky either", not sent and not skies)
+world(cal(sky=SKY), "2026-12-29 09:08"); during.append(lambda: (R.HERE / "queue.yml").write_text(cal(sky=SKY, paused="true"))); R.go(); check("paused while waiting, not on Bluesky either", not sent and not skies)
+world(cal(sky=SKY), "2026-12-29 10:20", sky_down=1); R.go(); n = (len(sent), len(skies)); R.go(); check("Bluesky trouble doesn't touch X, and is retried once later", n == (2, 0) and len(sent) == 2 and len(skies) == 2)
+world(cal(sky=SKY), "2026-12-29 09:08", x_down=True); bad = R.go(); check("X trouble doesn't stop Bluesky, on the minute", bad and not sent and len(skies) == 2 and skies[0][0] == "Tue 10:20")
+bad = R.go(); check("and trying X again doesn't double Bluesky", len(skies) == 2)
+world(cal(sky=SKY), "2026-12-29 09:08", by_hand="Hello &amp; lizards"); R.go(); check("on X by hand early, Bluesky still waits for its time, and no extra X reply", not sent and skies[0][0] == "Tue 10:20")
+world(cal(sky=SKY), "2026-12-29 12:30"); R.go(); check("too late for X is too late for Bluesky", not sent and not skies)
+check("hashtags and links are found inside sentences", [t for k, t in R.pieces("Is #Oregon's lava #old? See https://a.b/c/ now") if k != "text"] == ["#Oregon", "#old", "https://a.b/c/"])
 print("All good.")

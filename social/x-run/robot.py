@@ -1,9 +1,10 @@
-"""The X robot for @bdgroves: a short calendar of clips, posted on the minute through X's official API.
+"""The clip robot for Brooks: a short calendar of clips, posted on the minute on X, then a minute or two later on Bluesky.
 
   python social/x-run/robot.py plan              show the calendar and check every post (no network, no keys)
   python social/x-run/robot.py go                post whatever is approved and due; waits for the exact minute if it's early
   python social/x-run/robot.py report            read my own recent posts and write the timing report
-  python social/x-run/robot.py test ID           hand one clip to X and check it plays there, without posting anything
+  python social/x-run/robot.py test ID [bluesky]
+                                                      hand one clip to X and Bluesky and check they take it, without posting anything
 
 House rules, built in:
   * Nothing goes out unless its line in queue.yml says `approved: true`, and `paused` is false.
@@ -13,10 +14,11 @@ House rules, built in:
   * The link goes in a reply under the clip, never in the clip's own post.
   * More than `late_limit_minutes` late means skip and shout, never post at a random hour.
   * state.json remembers each step, and the robot also looks at the account before posting, so nothing goes out twice.
+  * Trouble on one site never blocks the other, and each keeps its own record, so nothing goes out twice.
   * Only the official API. X can suspend accounts for scripting its website.
 
 Clips wait on the side branch "x-run-clips", so main stays small. Delete that branch when the run is over.
-Keys come from the repo's secrets (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET).
+Keys come from the repo's secrets (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET, BSKY_HANDLE, BSKY_APP_PASSWORD).
 """
 from __future__ import annotations
 
@@ -40,7 +42,7 @@ API = "https://api.x.com/2"
 STATE = HERE / "state.json"
 CLIPS = HERE / "clips"          # downloaded when needed, never committed here
 REPO, BRANCH = "bdgroves/30DayMapChallenge", "x-run-clips"
-LIMIT = 280
+LIMIT, BSKY_LIMIT = 280, 300
 
 
 # ------------------------------------------------------------ the calendar
@@ -87,6 +89,11 @@ def fetch(name: str) -> Path:
     return f
 
 
+def shown(t: str) -> str:
+    """The words as Bluesky shows them: links without the https:// part."""
+    return re.sub(r"https?://", "", t)
+
+
 def problems(p, waiting=None) -> list[str]:
     out = []
     text, reply = p.get("text", "").strip(), p.get("reply", "").strip()
@@ -96,6 +103,8 @@ def problems(p, waiting=None) -> list[str]:
         out.append(f"text is {length(text)} long, the limit is {LIMIT}")
     if length(reply) > LIMIT:
         out.append(f"reply is {length(reply)} long, the limit is {LIMIT}")
+    if max(len(shown(text)), len(shown(reply))) > BSKY_LIMIT:
+        out.append(f"too long for Bluesky, the limit is {BSKY_LIMIT}")
     if re.search(r"(^|\s)@\w", text + "\n" + reply):
         out.append("has an @mention; tag people by hand")
     if len(re.findall(r"#\w", text)) > 2:
@@ -113,6 +122,10 @@ def problems(p, waiting=None) -> list[str]:
     return out
 
 
+def on_bluesky(q, p) -> bool:
+    return bool(q.get("bluesky")) and p.get("bluesky", True)
+
+
 def plan() -> int:
     q, posts = load()
     s, prev, bad, waiting = state(), None, 0, waiting_clips()
@@ -125,7 +138,8 @@ def plan() -> int:
             pr.append(f"less than {q['min_hours_between']} hours after the one before")
         prev = p["at"]
         done = s.get(p["id"], {}).get("post")
-        flag = "POSTED" if done else ("ready" if not pr else "needs work") + (", approved" if p.get("approved") else ", waiting for your OK")
+        sky = "" if not on_bluesky(q, p) else ", on Bluesky too" if not done else ", on Bluesky" if s[p["id"]].get("bsky") else ", NOT on Bluesky"
+        flag = "POSTED" if done else ("ready" if not pr else "needs work") + (", approved" if p.get("approved") else ", waiting for your OK") + sky
         print(f"{p['at']:%a %b %d, %I:%M %p} · {p['id']} · {flag} · {length(p.get('text', ''))}/{LIMIT}, reply {length(p.get('reply', ''))}")
         for x in pr:
             print("   !", x)
@@ -174,75 +188,109 @@ def upload(path: Path, alt: str) -> str:
     return mid
 
 
+def same(t: str) -> str:
+    """The start of a post with links and punctuation taken out, to tell whether two posts are the same one."""
+    return re.sub(r"\W+", "", re.sub(r"https?://\S+", "", html.unescape(t)))[:60]
+
+
 def already_there(uid: str, text: str) -> str | None:
     """Was this very post made in the last day, by the robot or by hand?"""
     since = (datetime.now(timezone.utc) - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
     got = call("GET", f"/users/{uid}/tweets", params={"max_results": 5, "start_time": since, "exclude": "retweets,replies"}).get("data", [])
-    key = lambda t: re.sub(r"\W+", "", re.sub(r"https?://\S+", "", html.unescape(t)))[:60]
-    return next((t["id"] for t in got if key(t["text"]) == key(text)), None)
+    return next((t["id"] for t in got if same(t["text"]) == same(text)), None)
 
 
 def go() -> int:
     q, posts = load()
-    s, now = state(), datetime.now(PT)
+    s, now, bad = state(), datetime.now(PT), 0
     if q.get("paused"):
         print("The run is paused. Nothing to do.")
         return 0
-    # finish a reply that didn't make it, before anything new
-    for p in posts:
-        d = s.get(p["id"], {})
-        if d.get("post") and p.get("reply") and not d.get("reply") and (now - p["at"]).total_seconds() < 6 * 3600:
-            return send_reply(p, s)
+    for p in posts:                                                # finish what an earlier run couldn't, before anything new
+        if p.get("approved") and s.get(p["id"], {}).get("post") and timedelta(0) <= now - p["at"] < timedelta(hours=6):
+            bad |= finish(p, s, q)
     due = [p for p in posts if p.get("approved") and not s.get(p["id"], {}).get("post") and p["at"] - now < timedelta(minutes=q["wait_minutes"])]
     due = [p for p in due if now - p["at"] < timedelta(days=2) and s.get(p["id"], {}).get("missed") != str(p["when"])]
     if not due:
         nxt = next((p for p in posts if p["at"] > now and not s.get(p["id"], {}).get("post")), None)
         print("Nothing due." + (f" Next: {nxt['id']}, {nxt['at']:%a %b %d %I:%M %p}, {'approved' if nxt.get('approved') else 'waiting for an OK'}." if nxt else ""))
-        return 0
+        return bad
     p = due[0]
     if now - p["at"] > timedelta(minutes=q["late_limit_minutes"]):
         print(f"::error title={p['id']} missed its time::It was due {p['at']:%a %I:%M %p} and it's {now:%a %I:%M %p}. Not posting late; give it a new time in queue.yml.")
-        s[p["id"]] = {"missed": str(p["when"])}                     # say it once, not every hour
+        s.setdefault(p["id"], {})["missed"] = str(p["when"])        # say it once, not every hour
         save(s)
         return 1
     pr = problems(p, waiting_clips() or set())
     if pr:
         print(f"::error title={p['id']} isn't ready::" + "; ".join(pr))
         return 1
-    last = max((datetime.fromisoformat(v["at"]) for v in s.values() if v.get("at")), default=None)
+    last = max((datetime.fromisoformat(v["at"]) for k, v in s.items() if v.get("at") and k != p["id"]), default=None)
     if last and p["at"] - last < timedelta(hours=q["min_hours_between"]):
         print(f"::error title={p['id']} is too soon::The last one went out {last:%a %b %d %I:%M %p}.")
         return 1
-    who = me()
-    if who["username"].lower() != q["account"].lower():
-        print(f"::error title=Wrong account::These keys belong to @{who['username']}.")
-        return 1
-    seen = already_there(who["id"], p["text"])
-    if seen:
-        print("Already posted by hand; noting it.")
-        s[p["id"]] = {"post": seen, "at": now.isoformat(timespec="seconds"), "by": "hand"}
-        save(s)
-        return 0
-    mid = upload(fetch(p["clip"]), p["alt"])               # early, so the clip is ready when the minute comes
+    mid = who = None
+    try:
+        who = me()
+        if who["username"].lower() != q["account"].lower():
+            print(f"::error title=Wrong account::These keys belong to @{who['username']}.")
+            return 1
+        seen = already_there(who["id"], p["text"])
+        if seen:
+            print("Already on X by hand; noting it.")
+            s.setdefault(p["id"], {}).update(post=seen, at=now.isoformat(timespec="seconds"), by="hand")
+            save(s)
+        else:
+            mid = upload(fetch(p["clip"]), p["alt"])                # early, so the clip is ready when the minute comes
+    except Exception as e:  # noqa: BLE001
+        print(f"::error title={p['id']}: X isn't taking the clip::{e}")
+        bad = 1
     wait = (p["at"] - datetime.now(PT)).total_seconds()
     if wait > 0:
-        print(f"Clip uploaded. Waiting {wait / 60:.0f} minutes for {p['at']:%I:%M %p}.", flush=True)
+        print(f"Ready. Waiting {wait / 60:.0f} minutes for {p['at']:%I:%M %p}.", flush=True)
         time.sleep(wait)
         fresh = latest(p["id"])                                    # you may have changed your mind while we waited
         if not fresh:
             print("It was paused, moved or un-approved while waiting. Not posting.")
             return 0
-        if fresh["clip"] != p["clip"] or fresh["alt"] != p["alt"]:
+        if mid and (fresh["clip"] != p["clip"] or fresh["alt"] != p["alt"]):
             mid = upload(fetch(fresh["clip"]), fresh["alt"])
-        p = fresh
-    pid = call("POST", "/tweets", json={"text": p["text"].strip(), "media": {"media_ids": [mid]}})["data"]["id"]
-    s[p["id"]] = {"post": pid, "at": datetime.now(PT).isoformat(timespec="seconds"), "by": "robot", "followers": who["public_metrics"]["followers_count"]}
-    save(s)
-    print(f"::notice title={p['id']} is live::https://x.com/{q['account']}/status/{pid}", flush=True)
-    if p.get("reply"):
-        time.sleep(q.get("reply_after_seconds", 45))
-        return send_reply(p, s)
-    return 0
+        p, q = fresh, load()[0]
+    if mid:
+        try:
+            pid = call("POST", "/tweets", json={"text": p["text"].strip(), "media": {"media_ids": [mid]}})["data"]["id"]
+            s.setdefault(p["id"], {}).update(post=pid, at=datetime.now(PT).isoformat(timespec="seconds"), by="robot", followers=who["public_metrics"]["followers_count"])
+            save(s)
+            print(f"::notice title={p['id']} is live on X::https://x.com/{q['account']}/status/{pid}", flush=True)
+            time.sleep(q.get("reply_after_seconds", 45) if p.get("reply") else 0)
+        except Exception as e:  # noqa: BLE001
+            print(f"::error title={p['id']}: the X post failed::{e}")
+            bad = 1
+    return bad | finish(p, s, q)
+
+
+def finish(p, s, q) -> int:
+    """Whatever is still missing for a post whose time has come: the link reply on X, then Bluesky, then its link reply."""
+    d, bad = s.setdefault(p["id"], {}), 0
+
+    def step(name, key, fn, why):
+        nonlocal bad
+        if d.get(key) or not why:
+            return
+        try:
+            d.update(fn())
+            save(s)
+            print(f"::notice title={p['id']}: {name} done::{d[key]}", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"::error title={p['id']}: {name} failed::{e}")
+            bad = 1
+
+    step("X link reply", "reply", lambda: {"reply": call("POST", "/tweets", json={"text": p["reply"].strip(), "reply": {"in_reply_to_tweet_id": d["post"]}})["data"]["id"]},
+         d.get("post") and d.get("by") != "hand" and p.get("reply"))
+    if on_bluesky(q, p):
+        step("Bluesky", "bsky", lambda: sky_post(q, p), True)
+        step("Bluesky link reply", "bsky_reply", lambda: sky_reply(q, p, d), d.get("bsky") and d.get("bsky_by") != "hand" and p.get("reply"))
+    return bad
 
 
 def latest(pid):
@@ -256,28 +304,143 @@ def latest(pid):
 
 
 def test() -> int:
-    _, posts = load()
+    q, posts = load()
     want = sys.argv[2] if len(sys.argv) > 2 else ""
     p = next((x for x in posts if x["id"] == want), None)
     if not p:
         print("Say which one:", ", ".join(x["id"] for x in posts))
         return 1
-    print("Keys belong to @" + me()["username"])
-    mid = upload(fetch(p["clip"]), p.get("alt", ""))
-    print(f"::notice title={want}::X took the clip and can play it (media {mid}). Nothing was posted.")
+    if "bluesky" not in sys.argv[3:]:
+        print("Keys belong to @" + me()["username"])
+        mid = upload(fetch(p["clip"]), p.get("alt", ""))
+        print(f"::notice title={want}::X took the clip and can play it (media {mid}). Nothing was posted.")
+    if on_bluesky(q, p):
+        c, f = sky(q), fetch(p["clip"])
+        ref = sky_video(c, f)
+        link = next((t for k, t in pieces(p["reply"]) if k == "link"), None)
+        box = card(c, link) if link else None
+        print(f"::notice title={want}::Bluesky (@{c.me.handle}) took it too, {'x'.join(map(str, shape(f)))}. Link box: {box.external.title if box else 'none'}, picture {'yes' if box and box.external.thumb else 'no'}. Nothing was posted. {str(ref)[:80]}")
     return 0
 
 
-def send_reply(p, s) -> int:
-    d = s[p["id"]]
+# ------------------------------------------------------------ Bluesky
+
+_sky = {}
+
+
+def sky(q):
+    """Signed in once per run, and only as the account named in queue.yml."""
+    if "c" not in _sky:
+        from atproto import Client
+        c = Client()
+        c.login(os.environ["BSKY_HANDLE"], os.environ["BSKY_APP_PASSWORD"])
+        if c.me.handle.lower() != q["bluesky"].lower():
+            raise RuntimeError(f"these keys belong to {c.me.handle}")
+        _sky["c"] = c
+    return _sky["c"]
+
+
+def pieces(text):
+    """Split the words into plain text, hashtags and links, because Bluesky wants each one marked."""
+    out, at = [], 0
+    for m in re.finditer(r"https?://\S+|(?<![\w&])#\w+", text):
+        if m.start() > at:
+            out.append(("text", text[at:m.start()]))
+        out.append(("tag" if m.group()[0] == "#" else "link", m.group()))
+        at = m.end()
+    if at < len(text):
+        out.append(("text", text[at:]))
+    return out
+
+
+def rich(text):
+    from atproto import client_utils
+    tb = client_utils.TextBuilder()
+    for kind, t in pieces(text.strip()):
+        tb.tag(t, t[1:]) if kind == "tag" else tb.link(shown(t), t) if kind == "link" else tb.text(t)
+    return tb
+
+
+def shape(f: Path):
+    """Width and height, read from the MP4 itself, so Bluesky doesn't crop a tall clip."""
+    b, i = f.read_bytes(), 0
+    while (i := b.find(b"tkhd", i)) >= 0:
+        size = int.from_bytes(b[i - 4:i], "big")
+        end = i - 4 + size
+        w, h = (int.from_bytes(b[end - k:end - k + 2], "big") for k in (8, 4))
+        if w and h:
+            return w, h
+        i += 4
+    raise RuntimeError(f"can't read the size of {f.name}")
+
+
+def sky_video(c, f: Path):
+    """Hand the clip to Bluesky's video service, so it plays the moment the post is up. Returns the clip's reference."""
+    import requests
+    from atproto import models
+    host = c._session.pds_endpoint                                 # the server that really holds the account, not bsky.social
+    aud = "did:web:" + re.sub(r"^https?://|/.*$", "", host)
+    tok = c.com.atproto.server.get_service_auth({"aud": aud, "lxm": "com.atproto.repo.uploadBlob", "exp": int(time.time()) + 1500}).token
+    r = requests.post("https://video.bsky.app/xrpc/app.bsky.video.uploadVideo", params={"did": c.me.did, "name": f.name},
+                      data=f.read_bytes(), headers={"Authorization": f"Bearer {tok}", "Content-Type": "video/mp4"}, timeout=600)
+    j = r.json()
+    j = j.get("jobStatus", j)
+    if not j.get("jobId"):
+        raise RuntimeError(f"video service said {r.status_code}: {str(j)[:200]}")
+    for _ in range(100):
+        if j.get("blob") or j.get("state") == "JOB_STATE_FAILED":
+            break
+        time.sleep(4)
+        j = requests.get("https://video.bsky.app/xrpc/app.bsky.video.getJobStatus", params={"jobId": j["jobId"]}, timeout=60).json()["jobStatus"]
+    if not j.get("blob"):
+        raise RuntimeError(f"video service: {j.get('error') or j.get('message') or j.get('state')}")
+    return models.get_or_create(j["blob"], models.blob_ref.BlobRef)
+
+
+def sky_post(q, p) -> dict:
+    from atproto import models
+    c = sky(q)
+    want = same(p["text"])
+    day = datetime.now(timezone.utc) - timedelta(hours=24)
+    for v in c.get_author_feed(actor=c.me.did, limit=15, filter="posts_no_replies").feed:
+        if not v.reason and same(v.post.record.text) == want and datetime.fromisoformat(v.post.record.created_at.replace("Z", "+00:00")) > day:
+            print("Already on Bluesky; noting it.")
+            return {"bsky": v.post.uri, "bsky_cid": v.post.cid, "bsky_by": "hand"}
+    f = fetch(p["clip"])
+    w, h = shape(f)
+
+    def send(blob):
+        return c.send_post(rich(p["text"]), embed=models.AppBskyEmbedVideo.Main(video=blob, alt=p["alt"][:2000], aspect_ratio=models.AppBskyEmbedDefs.AspectRatio(width=w, height=h)))
     try:
-        d["reply"] = call("POST", "/tweets", json={"text": p["reply"].strip(), "reply": {"in_reply_to_tweet_id": d["post"]}})["data"]["id"]
-        save(s)
-        print("Link reply is under it.")
-        return 0
+        res = send(sky_video(c, f))
     except Exception as e:  # noqa: BLE001
-        print(f"::error title={p['id']}: the link reply failed::{e}")
-        return 1
+        print("  video service didn't work out, sending the clip the plain way:", str(e)[:200])
+        res = send(c.upload_blob(f.read_bytes()).blob)
+    return {"bsky": res.uri, "bsky_cid": res.cid, "bsky_by": "robot"}
+
+
+def sky_reply(q, p, d) -> dict:
+    from atproto import models
+    c = sky(q)
+    ref = models.ComAtprotoRepoStrongRef.Main(uri=d["bsky"], cid=d["bsky_cid"])
+    link = next((t for k, t in pieces(p["reply"]) if k == "link"), None)
+    res = c.send_post(rich(p["reply"]), embed=card(c, link) if link else None, reply_to=models.AppBskyFeedPost.ReplyRef(root=ref, parent=ref))
+    return {"bsky_reply": res.uri}
+
+
+def card(c, url):
+    """The preview box under a link. X draws its own; Bluesky needs it handed over. No box is fine if the page won't answer."""
+    import requests
+    from atproto import models
+    try:
+        t = requests.get(url, timeout=40).text
+        og = lambda k: html.unescape((re.search(rf'<meta[^>]+property="og:{k}"[^>]+content="([^"]*)"', t) or [0, ""])[1])
+        pic = requests.get(og("image"), timeout=60).content if og("image") else b""
+        thumb = c.upload_blob(pic).blob if 0 < len(pic) < 950_000 else None
+        return models.AppBskyEmbedExternal.Main(external=models.AppBskyEmbedExternal.External(uri=url, title=og("title") or url, description=og("description"), thumb=thumb))
+    except Exception as e:  # noqa: BLE001
+        print("  no preview box:", str(e)[:150])
+        return None
 
 
 # ------------------------------------------------------------ the timing report

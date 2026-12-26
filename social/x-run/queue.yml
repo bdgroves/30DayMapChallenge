@@ -1,9 +1,11 @@
-# The calendar for @bdgroves. Times are Pacific.
+# The calendar for @bdgroves on X and on Bluesky. Times are Pacific. Same words in both places.
+# To keep one post off Bluesky, add `bluesky: false` to it. To stop Bluesky altogether, delete the `bluesky:` line below.
 # A post goes out only when its own line says `approved: true` AND `paused` is false.
 # To stop everything: paused: true. The robot looks at this file again at the last second.
 # Up to three clips a week, Tuesday to Thursday, one a day. Two slots on purpose, 10:20 am and 1:25 pm, so the
 # January 19 report can compare them.
 account: bdgroves
+bluesky: bdgroves.bsky.social
 paused: false              # Brooks said go on Dec 26, 2026, for the seven posts below
 min_hours_between: 20
 wait_minutes: 330          # a run that starts this early waits for the exact minute
