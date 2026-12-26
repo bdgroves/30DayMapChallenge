@@ -140,7 +140,7 @@ def plan() -> int:
         done = s.get(p["id"], {}).get("post")
         sky = "" if not on_bluesky(q, p) else ", on Bluesky too" if not done else ", on Bluesky" if s[p["id"]].get("bsky") else ", NOT on Bluesky"
         flag = "POSTED" if done else ("ready" if not pr else "needs work") + (", approved" if p.get("approved") else ", waiting for your OK") + sky
-        print(f"{p['at']:%a %b %d, %I:%M %p} · {p['id']} · {flag} · {length(p.get('text', ''))}/{LIMIT}, reply {length(p.get('reply', ''))}")
+        print(f"{p['at']:%a %b %d, %I:%M %p} · {p['id']} · {flag} · {length(p.get('text', ''))}/{LIMIT}, reply {length(p.get('reply', '')) or 'none'}{'' if p.get('x_reply', True) else ', Bluesky only'}")
         for x in pr:
             print("   !", x)
         bad += bool(pr and p.get("approved") and not done)
@@ -262,7 +262,7 @@ def go() -> int:
             s.setdefault(p["id"], {}).update(post=pid, at=datetime.now(PT).isoformat(timespec="seconds"), by="robot", followers=who["public_metrics"]["followers_count"])
             save(s)
             print(f"::notice title={p['id']} is live on X::https://x.com/{q['account']}/status/{pid}", flush=True)
-            time.sleep(q.get("reply_after_seconds", 45) if p.get("reply") else 0)
+            time.sleep(q.get("reply_after_seconds", 45) if p.get("reply") and p.get("x_reply", True) else 0)
         except Exception as e:  # noqa: BLE001
             print(f"::error title={p['id']}: the X post failed::{e}")
             bad = 1
@@ -286,7 +286,7 @@ def finish(p, s, q) -> int:
             bad = 1
 
     step("X link reply", "reply", lambda: {"reply": call("POST", "/tweets", json={"text": p["reply"].strip(), "reply": {"in_reply_to_tweet_id": d["post"]}})["data"]["id"]},
-         d.get("post") and d.get("by") != "hand" and p.get("reply"))
+         d.get("post") and d.get("by") != "hand" and p.get("reply") and p.get("x_reply", True))
     if on_bluesky(q, p):
         step("Bluesky", "bsky", lambda: sky_post(q, p), True)
         step("Bluesky link reply", "bsky_reply", lambda: sky_reply(q, p, d), d.get("bsky") and d.get("bsky_by") != "hand" and p.get("reply"))

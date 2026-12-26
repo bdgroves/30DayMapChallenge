@@ -112,6 +112,8 @@ check("Bluesky gets the clip and its link reply right after X", len(sent) == 2 a
 R.go(); check("a second run doubles nothing anywhere", len(sent) == 2 and len(skies) == 2)
 world(cal(), "2026-12-29 09:08"); R.go(); check("no Bluesky account named, nothing goes there", len(sent) == 2 and not skies)
 world(cal(sky=SKY).replace("alt: \"alt\"", "alt: \"alt\", bluesky: false"), "2026-12-29 10:20"); R.go(); check("one post can skip Bluesky", len(sent) == 2 and not skies)
+world(cal(sky=SKY).replace("alt: \"alt\"", "alt: \"alt\", x_reply: false"), "2026-12-29 10:20"); R.go(); R.go(); check("a link reply can stay off X and still go to Bluesky", len(sent) == 1 and len(skies) == 2)
+world(cal(sky=SKY).replace("reply: \"Look https://brooksgroves.com/x/\", ", ""), "2026-12-29 10:20"); R.go(); R.go(); check("no reply written, none sent", len(sent) == 1 and len(skies) == 1)
 world(cal(sky=SKY, approved="false"), "2026-12-29 10:20"); R.go(); check("not approved, not on Bluesky either", not sent and not skies)
 world(cal(sky=SKY), "2026-12-29 09:08"); during.append(lambda: (R.HERE / "queue.yml").write_text(cal(sky=SKY, paused="true"))); R.go(); check("paused while waiting, not on Bluesky either", not sent and not skies)
 world(cal(sky=SKY), "2026-12-29 10:20", sky_down=1); R.go(); n = (len(sent), len(skies)); R.go(); check("Bluesky trouble doesn't touch X, and is retried once later", n == (2, 0) and len(sent) == 2 and len(skies) == 2)

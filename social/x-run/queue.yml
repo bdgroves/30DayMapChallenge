@@ -115,23 +115,173 @@ posts:
   # Friday, January 8: Mustique, on David Bowie's 80th birthday. Brooks posts this one by hand on X and Bluesky, because
   # Bowie will probably be trending and X doesn't allow automated posts about that. The words are in his X release kit.
 
-  # Time-sensitive: check that Stage 4 is still on, and still this route, before it goes out.
+  # The Dakar, one stage a day. Each goes out the day BEFORE it's raced, at 10:20 am Pacific: evening in Europe and
+  # Morocco, lunchtime on the US East Coast. Distances are from the race's Supplementary Regulations of Dec 5, 2026.
+  # Time-sensitive: check the race every morning. Set `paused: true` if a stage is moved or cut, or if somebody has died
+  # or been badly hurt. No post on the rest day (Jan 17). The prologue is at 1:25 pm because Mustique goes out that morning.
+  # `x_reply: false` keeps the link reply off X, where a post with a link costs 20 cents. Bluesky still gets it.
+
+  - id: dakar-prologue
+    when: 2027-01-08 13:25
+    approved: false
+    clip: dakar-prologue.mp4
+    text: |-
+      Tomorrow the Dakar Rally gets going, and it starts small: 24 kilometers around Portimão, on Portugal's south coast.
+
+      After that it's two weeks and about 4,200 kilometers on the clock, all the way to Marrakech. #Portugal
+    alt: >-
+      An animated relief map of the prologue of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line loops through the hills around Portimão in southern Portugal: 24 timed kilometers.
+
+  - id: dakar-stage-1
+    when: 2027-01-09 10:20
+    approved: false
+    clip: dakar-stage-1.mp4
+    text: |-
+      Stage 1 of the Dakar comes with a commute. Tomorrow they race 110 kilometers in southern Portugal, drive to the port of Algeciras in Spain, and sleep on a ferry.
+
+      They'll wake up in Africa. #Algarve
+    alt: >-
+      An animated relief map of Stage 1 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line loops east from Portimão through southern Portugal: 110 timed kilometers.
+
+  - id: dakar-ferry
+    when: 2027-01-10 10:20
+    approved: false
+    clip: dakar-ferry.mp4
+    text: |-
+      No racing tomorrow, just a long way to go. The Dakar crews roll off the night ferry at Nador, on the Mediterranean coast, and head inland to Bouârfa.
+
+      It'll be the rally's first morning in Africa since 2007. #Morocco
+    alt: >-
+      An animated relief map of the transfer day of the 2027 Dakar Rally. It opens on the whole route, then flies in as a dashed blue line runs from Portimão across the sea to the port of Nador, then inland to Bouârfa in Morocco.
+
+  - id: dakar-stage-2
+    when: 2027-01-11 10:20
+    approved: false
+    clip: dakar-stage-2.mp4
+    text: |-
+      The desert part starts now. Tomorrow's Dakar stage is a 368 kilometer loop from Bouârfa over the Rekkam Plateau, where the tracks are faint and easy to lose.
+
+      The one reading the map may matter more than the one driving. I like that. #maps
+    alt: >-
+      An animated relief map of Stage 2 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line loops north from Bouârfa across the Rekkam Plateau in Morocco: 368 timed kilometers.
+
+  - id: dakar-stage-3
+    when: 2027-01-12 10:20
+    approved: false
+    clip: dakar-stage-3.mp4
+    text: |-
+      Out from Bouârfa and back again. Tomorrow's Dakar stage is 387 kilometers, fast and flat at first, then rough.
+
+      Look at the bottom left of the map. Those wrinkles are the start of the #HighAtlas.
+    alt: >-
+      An animated relief map of Stage 3 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line loops west from Bouârfa and back, with the High Atlas mountains to the south: 387 timed kilometers.
+
   - id: dakar-stage-4
-    when: 2027-01-13 13:25
+    when: 2027-01-13 10:20
     approved: true
     clip: dakar-stage-4.mp4
     text: |-
       Tomorrow the Dakar Rally gets to the #Merzouga dunes.
 
-      Stage 4 is 490 timed kilometers, about 304 miles, from Bouârfa to Zagora. It's the only time this year they cross these dunes.
+      Stage 4 is 486 timed kilometers, about 302 miles, from Bouârfa to Zagora. It's the only time this year they cross these dunes.
 
       I'd be stuck in the first one. #Morocco
+    x_reply: false
     reply: |-
       Here's every stage so far and what's still to come:
 
       https://brooksgroves.com/dakar-2027.html
     alt: >-
-      An animated relief map of Stage 4 of the 2027 Dakar Rally in Morocco. A yellow line runs southwest from Bouârfa,
-      through the Merzouga dunes, to Zagora, with the High Atlas mountains to the north.
+      An animated relief map of Stage 4 of the 2027 Dakar Rally in Morocco. It opens on the whole route, then flies in as
+      a yellow line runs southwest from Bouârfa, through the Merzouga dunes, to Zagora: 486 timed kilometers. The High
+      Atlas mountains are to the north.
 
-  # Thursday, January 14: the moon suit Article. The robot can't post Articles, so Brooks posts it by hand.
+  - id: dakar-stage-5
+    when: 2027-01-14 10:20
+    approved: false
+    clip: dakar-stage-5.mp4
+    text: |-
+      More sand. Tomorrow the Dakar leaves Zagora for about 50 kilometers of dunes at Erg Chegaga, in two pieces with rocks in between.
+
+      So it's soft tires for the sand, harder ones for the rocks, and then soft again. #Zagora
+    alt: >-
+      An animated relief map of Stage 5 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line loops from Zagora past the Erg Chegaga dunes and back: 374 timed kilometers.
+
+  - id: dakar-stage-6
+    when: 2027-01-15 10:20
+    approved: false
+    clip: dakar-stage-6.mp4
+    text: |-
+      Tomorrow they get to the ocean. The Dakar heads west from Zagora to #Agadir, with 356 kilometers on the clock and one more helping of dunes on the way.
+
+      Then everybody gets a day off.
+    alt: >-
+      An animated relief map of Stage 6 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line runs from Zagora, past Erg Chegaga, west to Agadir on the Atlantic: 356 timed kilometers.
+
+  - id: dakar-stage-7
+    when: 2027-01-17 10:20
+    approved: false
+    clip: dakar-stage-7.mp4
+    text: |-
+      Rest day's over. Tomorrow is the longest special of this year's Dakar: 497 kilometers, about 309 miles, from Agadir down to Smara.
+
+      I'd want another rest day after that one. #Sahara
+    alt: >-
+      An animated relief map of Stage 7 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line runs from Agadir down the coast and inland to Smara: 497 timed kilometers.
+
+  - id: dakar-stage-8
+    when: 2027-01-18 10:20
+    approved: false
+    clip: dakar-stage-8.mp4
+    text: |-
+      Tomorrow the Dakar crews leave their mechanics behind. They race 350 kilometers from Smara, sleep at a refuge in the desert, and fix whatever broke themselves.
+
+      I can change a tire. That's about it. #RallyRaid
+    alt: >-
+      An animated relief map of Stage 8 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line runs southwest from Smara to a refuge in the desert: 350 timed kilometers.
+
+  - id: dakar-stage-9
+    when: 2027-01-19 10:20
+    approved: false
+    clip: dakar-stage-9.mp4
+    text: |-
+      Second half of the Dakar's marathon. Tomorrow it's 379 kilometers back to Smara, one dune crossing after another, in whatever shape the bikes and trucks are in by now.
+
+      I bet the mechanics are watching the horizon. #RallyRaid
+    alt: >-
+      An animated relief map of Stage 9 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line runs from the desert refuge back to Smara: 379 timed kilometers.
+
+  - id: dakar-stage-10
+    when: 2027-01-20 10:20
+    approved: false
+    clip: dakar-stage-10.mp4
+    text: |-
+      One more loop out of Smara: 470 kilometers on the clock tomorrow. It opens fast, then drops into dry riverbeds and sandy canyons.
+
+      Three days to go, and by now I'd be asking about flights home. #Sahara
+    alt: >-
+      An animated relief map of Stage 10 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line loops south from Smara and back: 470 timed kilometers.
+
+  - id: dakar-stage-11
+    when: 2027-01-21 10:20
+    approved: false
+    clip: dakar-stage-11.mp4
+    text: |-
+      Tomorrow is the longest day of the Dakar. The first crews leave Smara around 6 in the morning, and it's about twelve hours to #Marrakech.
+
+      One night's sleep, and then one last stage.
+    alt: >-
+      An animated relief map of Stage 11 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line runs north from Smara, up the coast to Marrakech: 339 timed kilometers.
+
+  - id: dakar-stage-12
+    when: 2027-01-22 10:20
+    approved: false
+    clip: dakar-stage-12.mp4
+    text: |-
+      Last one. Tomorrow the Dakar finishes with a 66 kilometer loop near Marrakech, with the #HighAtlas right behind it.
+
+      Two weeks, two continents and one ferry. Thanks for riding along with me.
+    alt: >-
+      An animated relief map of Stage 12 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line makes a loop near Marrakech, with the snowy High Atlas to the south: 66 timed kilometers.
+
+  # The moon suit Article is posted by hand, on X only: the robot can't post Articles. It was set for January 14.
