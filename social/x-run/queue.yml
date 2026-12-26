@@ -1,0 +1,9 @@
+# The calendar for @bdgroves. Times are Pacific. Nothing goes out unless `approved: true`.
+# To stop everything: paused: true
+account: bdgroves
+paused: true
+min_hours_between: 40
+wait_minutes: 330          # a run that starts this early waits for the exact minute
+late_limit_minutes: 90     # later than this, skip it and say so
+reply_after_seconds: 45
+posts: []

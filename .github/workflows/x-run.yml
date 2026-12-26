@@ -1,0 +1,42 @@
+name: X robot
+
+# Posts the clips in social/x-run/queue.yml, on the minute, and only the ones marked approved.
+# GitHub's own timer runs hours late here (see HANDOFF, Nov 3), so a run that starts early waits for the exact time.
+# A Claude scheduled task also starts it shortly before each slot.
+on:
+  schedule:
+    - cron: "11,41 7-21 * * 2,4"
+  workflow_dispatch:
+    inputs:
+      mode: {description: "plan, go or report", required: true, default: plan, type: choice, options: [plan, go, report]}
+
+permissions:
+  contents: write
+
+concurrency: {group: x-robot, cancel-in-progress: false}
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with: {sparse-checkout: "social/x-run"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests requests-oauthlib pyyaml
+      - name: Run
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY || secrets.TWITTER_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET || secrets.TWITTER_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN || secrets.TWITTER_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET || secrets.TWITTER_ACCESS_SECRET }}
+        run: python social/x-run/robot.py ${{ inputs.mode || 'go' }}
+      - name: Remember what happened
+        if: always()
+        run: |
+          git add social/x-run/state.json social/x-run/history.json social/x-run/REPORT.md 2>/dev/null || true
+          for f in state.json history.json REPORT.md; do [ -f social/x-run/$f ] && git add social/x-run/$f; done
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "x robot: ${{ inputs.mode || 'go' }}"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
