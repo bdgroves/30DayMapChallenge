@@ -76,7 +76,11 @@ def fetch(name: str) -> Path:
     CLIPS.mkdir(exist_ok=True)
     f = CLIPS / name
     if not f.exists():
-        r = requests.get(f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{name}", timeout=300)
+        for wait in (0, 20, 60, 120, 240):                          # GitHub can take a few minutes to serve a new file
+            time.sleep(wait)
+            r = requests.get(f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{name}", timeout=300)
+            if r.ok:
+                break
         r.raise_for_status()
         f.write_bytes(r.content)
     return f
