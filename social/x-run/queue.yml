@@ -123,7 +123,7 @@ posts:
 
   - id: dakar-prologue
     when: 2027-01-08 13:25
-    approved: false
+    approved: true
     clip: dakar-prologue.mp4
     text: |-
       Tomorrow the Dakar Rally gets going, and it starts small: 24 kilometers around Portimão, on Portugal's south coast.
@@ -134,7 +134,7 @@ posts:
 
   - id: dakar-stage-1
     when: 2027-01-09 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-1.mp4
     text: |-
       Stage 1 of the Dakar comes with a commute. Tomorrow they race 110 kilometers in southern Portugal, drive to the port of Algeciras in Spain, and sleep on a ferry.
@@ -145,7 +145,7 @@ posts:
 
   - id: dakar-ferry
     when: 2027-01-10 10:20
-    approved: false
+    approved: true
     clip: dakar-ferry.mp4
     text: |-
       No racing tomorrow, just a long way to go. The Dakar crews roll off the night ferry at Nador, on the Mediterranean coast, and head inland to Bouârfa.
@@ -156,7 +156,7 @@ posts:
 
   - id: dakar-stage-2
     when: 2027-01-11 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-2.mp4
     text: |-
       The desert part starts now. Tomorrow's Dakar stage is a 368 kilometer loop from Bouârfa over the Rekkam Plateau, where the tracks are faint and easy to lose.
@@ -167,7 +167,7 @@ posts:
 
   - id: dakar-stage-3
     when: 2027-01-12 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-3.mp4
     text: |-
       Out from Bouârfa and back again. Tomorrow's Dakar stage is 387 kilometers, fast and flat at first, then rough.
@@ -198,7 +198,7 @@ posts:
 
   - id: dakar-stage-5
     when: 2027-01-14 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-5.mp4
     text: |-
       More sand. Tomorrow the Dakar leaves Zagora for about 50 kilometers of dunes at Erg Chegaga, in two pieces with rocks in between.
@@ -209,7 +209,7 @@ posts:
 
   - id: dakar-stage-6
     when: 2027-01-15 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-6.mp4
     text: |-
       Tomorrow they get to the ocean. The Dakar heads west from Zagora to #Agadir, with 356 kilometers on the clock and one more helping of dunes on the way.
@@ -220,7 +220,7 @@ posts:
 
   - id: dakar-stage-7
     when: 2027-01-17 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-7.mp4
     text: |-
       Rest day's over. Tomorrow is the longest special of this year's Dakar: 497 kilometers, about 309 miles, from Agadir down to Smara.
@@ -231,7 +231,7 @@ posts:
 
   - id: dakar-stage-8
     when: 2027-01-18 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-8.mp4
     text: |-
       Tomorrow the Dakar crews leave their mechanics behind. They race 350 kilometers from Smara, sleep at a refuge in the desert, and fix whatever broke themselves.
@@ -242,7 +242,7 @@ posts:
 
   - id: dakar-stage-9
     when: 2027-01-19 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-9.mp4
     text: |-
       Second half of the Dakar's marathon. Tomorrow it's 379 kilometers back to Smara, one dune crossing after another, in whatever shape the bikes and trucks are in by now.
@@ -253,7 +253,7 @@ posts:
 
   - id: dakar-stage-10
     when: 2027-01-20 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-10.mp4
     text: |-
       One more loop out of Smara: 470 kilometers on the clock tomorrow. It opens fast, then drops into dry riverbeds and sandy canyons.
@@ -264,7 +264,7 @@ posts:
 
   - id: dakar-stage-11
     when: 2027-01-21 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-11.mp4
     text: |-
       Tomorrow is the longest day of the Dakar. The first crews leave Smara around 6 in the morning, and it's about twelve hours to #Marrakech.
@@ -275,7 +275,7 @@ posts:
 
   - id: dakar-stage-12
     when: 2027-01-22 10:20
-    approved: false
+    approved: true
     clip: dakar-stage-12.mp4
     text: |-
       Last one. Tomorrow the Dakar finishes with a 66 kilometer loop near Marrakech, with the #HighAtlas right behind it.
@@ -284,4 +284,4 @@ posts:
     alt: >-
       An animated relief map of Stage 12 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line makes a loop near Marrakech, with the snowy High Atlas to the south: 66 timed kilometers.
 
-  # The moon suit Article is posted by hand, on X only: the robot can't post Articles. It was set for January 14.
+  # The moon suit Article is posted by hand, on X only: the robot can't post Articles. Planned for January 26, after the race.
