@@ -317,7 +317,7 @@ def test() -> int:
     if on_bluesky(q, p):
         c, f = sky(q), fetch(p["clip"])
         ref = sky_video(c, f)
-        link = next((t for k, t in pieces(p["reply"]) if k == "link"), None)
+        link = next((t for k, t in pieces(p.get("reply", "")) if k == "link"), None)
         box = card(c, link) if link else None
         print(f"::notice title={want}::Bluesky (@{c.me.handle}) took it too, {'x'.join(map(str, shape(f)))}. Link box: {box.external.title if box else 'none'}, picture {'yes' if box and box.external.thumb else 'no'}. Nothing was posted. {str(ref)[:80]}")
     return 0
