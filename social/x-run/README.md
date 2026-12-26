@@ -8,6 +8,7 @@ Posts short map clips for @bdgroves on the minute, through X's official API, and
 - Clips sit on the side branch `x-run-clips` (keep each under 95 MB). Delete the branch when the run is over.
 - The `X robot` workflow runs it. GitHub's timer can run hours late, so it tries every hour from midnight on Tuesdays, Wednesdays and Thursdays, and the first run within 5.5 hours of a post waits for the exact minute. Starting it by hand (Actions, X robot, mode go) works too.
 - No @mentions: X doesn't allow automated posts to mention people who haven't asked. Tag people by hand.
+- Two hashtags at most, worked into the sentence where they fit. Nothing that could be trending (such as the Dakar's own tag during the race), because X doesn't allow automated posts about trending topics. Add those by hand.
 - Costs, from X's price list on Dec 25, 2026: a clip with its link reply about 22 cents, a report about 15 cents.
 
 ## What the first report says (Dec 25, 2026)

@@ -4,7 +4,7 @@
 # Up to three clips a week, Tuesday to Thursday, one a day. Two slots on purpose, 10:20 am and 1:25 pm, so the
 # January 19 report can compare them.
 account: bdgroves
-paused: true
+paused: false              # Brooks said go on Dec 26, 2026, for the seven posts below
 min_hours_between: 20
 wait_minutes: 330          # a run that starts this early waits for the exact minute
 late_limit_minutes: 90     # later than this, skip it and say so
@@ -13,14 +13,14 @@ reply_after_seconds: 45
 posts:
   - id: anoles
     when: 2026-12-29 10:20
-    approved: false
+    approved: true
     clip: anoles.mp4
     text: |-
-      You know that little island in the background of Death in Paradise? It has its own kind of lizard.
+      You know that little island in the background of #DeathInParadise? It has its own kind of lizard.
 
       So I mapped the islands, sculpted the lizards (way too big), and drained the sea to see which ones used to be connected.
 
-      Which one's your favorite?
+      Which one's your favorite? #Guadeloupe
     reply: |-
       It's live in your browser, so you can fly around and pull the plug on the sea yourself.
 
@@ -34,12 +34,12 @@ posts:
 
   - id: three-sisters
     when: 2026-12-30 13:25
-    approved: false
+    approved: true
     clip: three-sisters.mp4
     text: |-
       I took the trees off three volcanoes.
 
-      This is Oregon's Three Sisters in USGS lidar. The wrinkles are old lava, and in a photo you'd never see most of it.
+      This is #Oregon's Three Sisters in USGS #lidar. The wrinkles are old lava, and in a photo you'd never see most of it.
 
       What mountain should I do next?
     reply: |-
@@ -53,12 +53,14 @@ posts:
 
   - id: la-soufriere
     when: 2027-01-05 10:20
-    approved: false
+    approved: true
     clip: la-soufriere.mp4
     text: |-
       In April 2021, La Soufrière on Saint Vincent blew out most of its old lava dome. About 16,000 people got out, and the eruption killed nobody.
 
       Here's the mountain before, the crater it left, and the green coming back.
+
+      #volcano #LaSoufriere
     reply: |-
       The crater is a real USGS laser scan, flown the winter after. You can slide between before and after here:
 
@@ -69,14 +71,14 @@ posts:
 
   - id: mono-lake
     when: 2027-01-06 13:25
-    approved: false
+    approved: true
     clip: mono-lake.mp4
     text: |-
-      Los Angeles started taking Mono Lake's creeks in 1941. By 1981 the lake was down about 45 feet and half its water was gone.
+      Los Angeles started taking #MonoLake's creeks in 1941. By 1981 the lake was down about 45 feet and half its water was gone.
 
       So I lifted out the missing part. It's the red slab.
 
-      It still has about 10 feet to go to reach the level the state set in 1994.
+      It still has about 10 feet to go to reach the level the state set in 1994. #EasternSierra
     reply: |-
       You can lift it yourself, or drag through every year since 1850.
 
@@ -89,12 +91,12 @@ posts:
 
   - id: dakar-route
     when: 2027-01-07 10:20
-    approved: false
+    approved: true
     clip: dakar-route.mp4
     text: |-
       The Dakar Rally starts Saturday, and it's back in Africa for the first time in 20 years.
 
-      Here's the whole route in 12 seconds: Portugal, a night ferry, then eleven stages across Morocco to Marrakech.
+      Here's the whole route in 12 seconds: Portugal, a night ferry, then eleven stages across #Morocco to Marrakech.
 
       Who are you pulling for: bikes, cars or trucks?
     reply: |-
@@ -110,10 +112,10 @@ posts:
 
   - id: mustique
     when: 2027-01-12 10:20
-    approved: false
+    approved: true
     clip: mustique.mp4
     text: |-
-      David Bowie went to Mustique to see Mick Jagger. The boat for the rest of his trip couldn't make it, so he was stuck there. He found a hillside he liked and built a house.
+      #DavidBowie went to #Mustique to see Mick Jagger. The boat for the rest of his trip couldn't make it, so he was stuck there. He found a hillside he liked and built a house.
 
       I've had worse travel delays.
     reply: |-
@@ -129,14 +131,14 @@ posts:
   # Time-sensitive: check that Stage 4 is still on, and still this route, before it goes out.
   - id: dakar-stage-4
     when: 2027-01-13 13:25
-    approved: false
+    approved: true
     clip: dakar-stage-4.mp4
     text: |-
-      Tomorrow the Dakar Rally gets to the Merzouga dunes.
+      Tomorrow the Dakar Rally gets to the #Merzouga dunes.
 
       Stage 4 is 490 timed kilometers, about 304 miles, from Bouârfa to Zagora. It's the only time this year they cross these dunes.
 
-      I'd be stuck in the first one.
+      I'd be stuck in the first one. #Morocco
     reply: |-
       Here's every stage so far and what's still to come:
 

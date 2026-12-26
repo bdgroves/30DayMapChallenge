@@ -9,6 +9,7 @@ House rules, built in:
   * Nothing goes out unless its line in queue.yml says `approved: true`, and `paused` is false.
   * One post a day at most, and at least `min_hours_between` apart.
   * No @mentions. X doesn't allow automated posts to mention people who haven't asked. Tag people by hand.
+  * Two hashtags at most, and none that could be trending: X doesn't allow automated posts about trending topics.
   * The link goes in a reply under the clip, never in the clip's own post.
   * More than `late_limit_minutes` late means skip and shout, never post at a random hour.
   * state.json remembers each step, and the robot also looks at the account before posting, so nothing goes out twice.
@@ -97,6 +98,8 @@ def problems(p, waiting=None) -> list[str]:
         out.append(f"reply is {length(reply)} long, the limit is {LIMIT}")
     if re.search(r"(^|\s)@\w", text + "\n" + reply):
         out.append("has an @mention; tag people by hand")
+    if len(re.findall(r"#\w", text)) > 2:
+        out.append("more than two hashtags")
     if re.search(r"https?://|brooksgroves\.com", text):
         out.append("the link belongs in the reply")
     if not p.get("clip"):
