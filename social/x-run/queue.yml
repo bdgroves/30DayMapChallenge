@@ -1,10 +1,11 @@
 # The calendar for @bdgroves. Times are Pacific.
 # A post goes out only when its own line says `approved: true` AND `paused` is false.
 # To stop everything: paused: true. The robot looks at this file again at the last second.
-# Two slots on purpose, Tuesday 10:20 am and Thursday 1:25 pm, so the January report can compare them.
+# Up to three clips a week, Tuesday to Thursday, one a day. Two slots on purpose, 10:20 am and 1:25 pm, so the
+# January 19 report can compare them.
 account: bdgroves
 paused: true
-min_hours_between: 40
+min_hours_between: 20
 wait_minutes: 330          # a run that starts this early waits for the exact minute
 late_limit_minutes: 90     # later than this, skip it and say so
 reply_after_seconds: 45
@@ -32,7 +33,7 @@ posts:
       the sea drains away and several of the islands turn into hills on one bigger island. It ends at sunset.
 
   - id: three-sisters
-    when: 2027-01-05 10:20
+    when: 2026-12-30 13:25
     approved: false
     clip: three-sisters.mp4
     text: |-
@@ -51,7 +52,7 @@ posts:
       peaks at sunset.
 
   - id: la-soufriere
-    when: 2027-01-07 13:25
+    when: 2027-01-05 10:20
     approved: false
     clip: la-soufriere.mp4
     text: |-
@@ -67,7 +68,7 @@ posts:
       gives way to a deep new crater with gray ash all around, and the slopes slowly turn green again.
 
   - id: mono-lake
-    when: 2027-01-12 10:20
+    when: 2027-01-06 13:25
     approved: false
     clip: mono-lake.mp4
     text: |-
@@ -86,10 +87,29 @@ posts:
       A 3D map of Mono Lake, California. From 1941 to 1981 the water drops and a rust-colored ring of dry lake bed
       appears. Then the lake lifts into the air with the lost water as a red slab on top.
 
-  # Thursday, January 14: the moon suit Article. The robot can't post Articles, so Brooks posts it by hand.
+  - id: dakar-route
+    when: 2027-01-07 10:20
+    approved: false
+    clip: dakar-route.mp4
+    text: |-
+      The Dakar Rally starts Saturday, and it's back in Africa for the first time in 20 years.
+
+      Here's the whole route in 12 seconds: Portugal, a night ferry, then eleven stages across Morocco to Marrakech.
+
+      Who are you pulling for: bikes, cars or trucks?
+    reply: |-
+      I made a map for every stage, and the winners fill in as the race goes.
+
+      https://brooksgroves.com/dakar-2027.html
+
+      The lines are my sketch of the route. The organizers share the towns and distances, but not the exact tracks.
+    alt: >-
+      An animated relief map of the 2027 Dakar Rally. A yellow line draws itself from Portimão in Portugal, across the
+      sea by ferry to Bouârfa in Morocco, then through Zagora, Agadir and Smara, far south into the desert, and back
+      north to finish in Marrakech.
 
   - id: mustique
-    when: 2027-01-21 13:25
+    when: 2027-01-12 10:20
     approved: false
     clip: mustique.mp4
     text: |-
@@ -105,3 +125,24 @@ posts:
     alt: >-
       A 3D flight low along the beaches and green hills of Mustique, a small Caribbean island, from daylight into
       sunset, until the lights come on across the island.
+
+  # Time-sensitive: check that Stage 4 is still on, and still this route, before it goes out.
+  - id: dakar-stage-4
+    when: 2027-01-13 13:25
+    approved: false
+    clip: dakar-stage-4.mp4
+    text: |-
+      Tomorrow the Dakar Rally gets to the Merzouga dunes.
+
+      Stage 4 is 490 timed kilometers, about 304 miles, from Bouârfa to Zagora. It's the only time this year they cross these dunes.
+
+      I'd be stuck in the first one.
+    reply: |-
+      Here's every stage so far and what's still to come:
+
+      https://brooksgroves.com/dakar-2027.html
+    alt: >-
+      An animated relief map of Stage 4 of the 2027 Dakar Rally in Morocco. A yellow line runs southwest from Bouârfa,
+      through the Merzouga dunes, to Zagora, with the High Atlas mountains to the north.
+
+  # Thursday, January 14: the moon suit Article. The robot can't post Articles, so Brooks posts it by hand.

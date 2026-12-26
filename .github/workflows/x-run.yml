@@ -5,7 +5,7 @@ name: X robot
 # run that lands within 5.5 hours of a post waits for the exact minute. The others find nothing due and stop in seconds.
 on:
   schedule:
-    - cron: "11 8-22 * * 2,4"
+    - cron: "11 8-22 * * 2-4"
   workflow_dispatch:
     inputs:
       mode: {description: "plan, go or report", required: true, default: plan, type: choice, options: [plan, go, report, test]}
