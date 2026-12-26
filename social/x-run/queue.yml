@@ -6,7 +6,7 @@
 # January 19 report can compare them.
 account: bdgroves
 bluesky: bdgroves.bsky.social
-paused: false              # Brooks said go on Dec 26, 2026, for the seven posts below
+paused: false              # Brooks said go on Dec 26, 2026, for the posts below
 min_hours_between: 20
 wait_minutes: 330          # a run that starts this early waits for the exact minute
 late_limit_minutes: 90     # later than this, skip it and say so
@@ -112,23 +112,8 @@ posts:
       sea by ferry to Bouârfa in Morocco, then through Zagora, Agadir and Smara, far south into the desert, and back
       north to finish in Marrakech.
 
-  - id: mustique
-    when: 2027-01-12 10:20
-    approved: true
-    clip: mustique.mp4
-    text: |-
-      #DavidBowie went to #Mustique to see Mick Jagger. The boat for the rest of his trip couldn't make it, so he was stuck there. He found a hillside he liked and built a house.
-
-      I've had worse travel delays.
-    reply: |-
-      You can fly it yourself, live in your browser. When the flight ends, hit Explore Mustique and wander.
-
-      https://brooksgroves.com/grenadines/
-
-      The coast, the hills and the buildings are where they really are. The light, clouds, trees and boats are made up.
-    alt: >-
-      A 3D flight low along the beaches and green hills of Mustique, a small Caribbean island, from daylight into
-      sunset, until the lights come on across the island.
+  # Friday, January 8: Mustique, on David Bowie's 80th birthday. Brooks posts this one by hand on X and Bluesky, because
+  # Bowie will probably be trending and X doesn't allow automated posts about that. The words are in his X release kit.
 
   # Time-sensitive: check that Stage 4 is still on, and still this route, before it goes out.
   - id: dakar-stage-4
