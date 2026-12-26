@@ -3,6 +3,7 @@
   python social/x-run/robot.py plan              show the calendar and check every post (no network, no keys)
   python social/x-run/robot.py go                post whatever is approved and due; waits for the exact minute if it's early
   python social/x-run/robot.py report            read my own recent posts and write the timing report
+  python social/x-run/robot.py test ID           hand one clip to X and check it plays there, without posting anything
 
 House rules, built in:
   * Nothing goes out unless its line in queue.yml says `approved: true`, and `paused` is false.
@@ -13,14 +14,17 @@ House rules, built in:
   * state.json remembers each step, and the robot also looks at the account before posting, so nothing goes out twice.
   * Only the official API. X can suspend accounts for scripting its website.
 
+Clips wait on the side branch "x-run-clips", so main stays small. Delete that branch when the run is over.
 Keys come from the repo's secrets (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET).
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
 import statistics as st
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -33,6 +37,8 @@ HERE = Path(__file__).resolve().parent
 PT = ZoneInfo("America/Los_Angeles")
 API = "https://api.x.com/2"
 STATE = HERE / "state.json"
+CLIPS = HERE / "clips"          # downloaded when needed, never committed here
+REPO, BRANCH = "bdgroves/30DayMapChallenge", "x-run-clips"
 LIMIT = 280
 
 
@@ -59,10 +65,26 @@ def length(t: str) -> int:
     return sum(1 if ord(c) < 0x1100 or 0x2000 <= ord(c) <= 0x200D or 0x2010 <= ord(c) <= 0x201F or 0x2032 <= ord(c) <= 0x2037 else 2 for c in t)
 
 
-def problems(p) -> list[str]:
+def waiting_clips():
+    """Names of the clips on the side branch, or None if we can't look."""
+    r = subprocess.run(["gh", "api", f"repos/{REPO}/contents?ref={BRANCH}", "--jq", ".[].name"], capture_output=True, text=True)
+    return set(r.stdout.split()) if r.returncode == 0 else None
+
+
+def fetch(name: str) -> Path:
+    import requests
+    CLIPS.mkdir(exist_ok=True)
+    f = CLIPS / name
+    if not f.exists():
+        r = requests.get(f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{name}", timeout=300)
+        r.raise_for_status()
+        f.write_bytes(r.content)
+    return f
+
+
+def problems(p, waiting=None) -> list[str]:
     out = []
     text, reply = p.get("text", "").strip(), p.get("reply", "").strip()
-    clip = HERE / "clips" / p.get("clip", "missing")
     if not text:
         out.append("no text")
     if length(text) > LIMIT:
@@ -73,10 +95,10 @@ def problems(p) -> list[str]:
         out.append("has an @mention; tag people by hand")
     if re.search(r"https?://|brooksgroves\.com", text):
         out.append("the link belongs in the reply")
-    if not clip.exists():
-        out.append(f"clip not here yet: {clip.name}")
-    elif clip.stat().st_size > 95e6:
-        out.append("clip is over 95 MB")
+    if not p.get("clip"):
+        out.append("no clip")
+    elif waiting is not None and p["clip"] not in waiting:
+        out.append(f"clip not on the side branch: {p['clip']}")
     if not p.get("alt", "").strip():
         out.append("no alt text")
     elif len(p["alt"]) > 1000:
@@ -86,10 +108,12 @@ def problems(p) -> list[str]:
 
 def plan() -> int:
     q, posts = load()
-    s, prev, bad = state(), None, 0
+    s, prev, bad, waiting = state(), None, 0, waiting_clips()
+    if waiting is None:
+        print("(can't see the side branch from here, so clips aren't checked)")
     print("PAUSED" if q.get("paused") else "Running", "·", len(posts), "posts\n")
     for p in posts:
-        pr = problems(p)
+        pr = problems(p, waiting)
         if prev and (p["at"] - prev).total_seconds() < q["min_hours_between"] * 3600:
             pr.append(f"less than {q['min_hours_between']} hours after the one before")
         prev = p["at"]
@@ -147,8 +171,8 @@ def already_there(uid: str, text: str) -> str | None:
     """Was this very post made in the last day, by the robot or by hand?"""
     since = (datetime.now(timezone.utc) - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
     got = call("GET", f"/users/{uid}/tweets", params={"max_results": 5, "start_time": since, "exclude": "retweets,replies"}).get("data", [])
-    key = re.sub(r"\W+", "", text)[:60]
-    return next((t["id"] for t in got if re.sub(r"\W+", "", t["text"])[:60] == key), None)
+    key = lambda t: re.sub(r"\W+", "", re.sub(r"https?://\S+", "", html.unescape(t)))[:60]
+    return next((t["id"] for t in got if key(t["text"]) == key(text)), None)
 
 
 def go() -> int:
@@ -163,7 +187,7 @@ def go() -> int:
         if d.get("post") and p.get("reply") and not d.get("reply") and (now - p["at"]).total_seconds() < 6 * 3600:
             return send_reply(p, s)
     due = [p for p in posts if p.get("approved") and not s.get(p["id"], {}).get("post") and p["at"] - now < timedelta(minutes=q["wait_minutes"])]
-    due = [p for p in due if now - p["at"] < timedelta(days=2)]
+    due = [p for p in due if now - p["at"] < timedelta(days=2) and s.get(p["id"], {}).get("missed") != str(p["when"])]
     if not due:
         nxt = next((p for p in posts if p["at"] > now and not s.get(p["id"], {}).get("post")), None)
         print("Nothing due." + (f" Next: {nxt['id']}, {nxt['at']:%a %b %d %I:%M %p}, {'approved' if nxt.get('approved') else 'waiting for an OK'}." if nxt else ""))
@@ -171,8 +195,10 @@ def go() -> int:
     p = due[0]
     if now - p["at"] > timedelta(minutes=q["late_limit_minutes"]):
         print(f"::error title={p['id']} missed its time::It was due {p['at']:%a %I:%M %p} and it's {now:%a %I:%M %p}. Not posting late; give it a new time in queue.yml.")
+        s[p["id"]] = {"missed": str(p["when"])}                     # say it once, not every hour
+        save(s)
         return 1
-    pr = problems(p)
+    pr = problems(p, waiting_clips() or set())
     if pr:
         print(f"::error title={p['id']} isn't ready::" + "; ".join(pr))
         return 1
@@ -190,11 +216,18 @@ def go() -> int:
         s[p["id"]] = {"post": seen, "at": now.isoformat(timespec="seconds"), "by": "hand"}
         save(s)
         return 0
-    mid = upload(HERE / "clips" / p["clip"], p["alt"])               # early, so the clip is ready when the minute comes
+    mid = upload(fetch(p["clip"]), p["alt"])               # early, so the clip is ready when the minute comes
     wait = (p["at"] - datetime.now(PT)).total_seconds()
     if wait > 0:
         print(f"Clip uploaded. Waiting {wait / 60:.0f} minutes for {p['at']:%I:%M %p}.", flush=True)
         time.sleep(wait)
+        fresh = latest(p["id"])                                    # you may have changed your mind while we waited
+        if not fresh:
+            print("It was paused, moved or un-approved while waiting. Not posting.")
+            return 0
+        if fresh["clip"] != p["clip"] or fresh["alt"] != p["alt"]:
+            mid = upload(fetch(fresh["clip"]), fresh["alt"])
+        p = fresh
     pid = call("POST", "/tweets", json={"text": p["text"].strip(), "media": {"media_ids": [mid]}})["data"]["id"]
     s[p["id"]] = {"post": pid, "at": datetime.now(PT).isoformat(timespec="seconds"), "by": "robot", "followers": who["public_metrics"]["followers_count"]}
     save(s)
@@ -202,6 +235,29 @@ def go() -> int:
     if p.get("reply"):
         time.sleep(q.get("reply_after_seconds", 45))
         return send_reply(p, s)
+    return 0
+
+
+def latest(pid):
+    """The calendar as it is on GitHub right now. None if this post shouldn't go out any more."""
+    subprocess.run(["git", "pull", "-q", "--rebase", "--autostash"], check=True, cwd=HERE)
+    q, posts = load()
+    p = next((x for x in posts if x["id"] == pid), None)
+    late = datetime.now(PT) - p["at"] if p else timedelta(days=9)
+    ok = p and p.get("approved") and not q.get("paused") and timedelta(0) <= late < timedelta(minutes=q["late_limit_minutes"]) and not problems(p)
+    return p if ok else None
+
+
+def test() -> int:
+    _, posts = load()
+    want = sys.argv[2] if len(sys.argv) > 2 else ""
+    p = next((x for x in posts if x["id"] == want), None)
+    if not p:
+        print("Say which one:", ", ".join(x["id"] for x in posts))
+        return 1
+    print("Keys belong to @" + me()["username"])
+    mid = upload(fetch(p["clip"]), p.get("alt", ""))
+    print(f"::notice title={want}::X took the clip and can play it (media {mid}). Nothing was posted.")
     return 0
 
 
@@ -279,4 +335,4 @@ def report() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit({"plan": plan, "go": go, "report": report}[sys.argv[1] if len(sys.argv) > 1 else "plan"]())
+    sys.exit({"plan": plan, "go": go, "report": report, "test": test}[sys.argv[1] if len(sys.argv) > 1 else "plan"]())

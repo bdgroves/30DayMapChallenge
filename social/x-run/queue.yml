@@ -1,9 +1,107 @@
-# The calendar for @bdgroves. Times are Pacific. Nothing goes out unless `approved: true`.
-# To stop everything: paused: true
+# The calendar for @bdgroves. Times are Pacific.
+# A post goes out only when its own line says `approved: true` AND `paused` is false.
+# To stop everything: paused: true. The robot looks at this file again at the last second.
+# Two slots on purpose, Tuesday 10:20 am and Thursday 1:25 pm, so the January report can compare them.
 account: bdgroves
 paused: true
 min_hours_between: 40
 wait_minutes: 330          # a run that starts this early waits for the exact minute
 late_limit_minutes: 90     # later than this, skip it and say so
 reply_after_seconds: 45
-posts: []
+
+posts:
+  - id: anoles
+    when: 2026-12-29 10:20
+    approved: false
+    clip: anoles.mp4
+    text: |-
+      You know that little island in the background of Death in Paradise? It has its own kind of lizard.
+
+      So I mapped the islands, sculpted the lizards (way too big), and drained the sea to see which ones used to be connected.
+
+      Which one's your favorite?
+    reply: |-
+      It's live in your browser, so you can fly around and pull the plug on the sea yourself.
+
+      https://brooksgroves.com/Anole-watch/
+
+      The real ones are a lot smaller. You could hold one in your hand.
+    alt: >-
+      A 3D flight over the islands of Guadeloupe in the Caribbean. Giant sculpted lizards stand on the hills, a bright
+      green one on a tiny wooded island, then a gray one, a yellow-throated one and others, each on its own island. Then
+      the sea drains away and several of the islands turn into hills on one bigger island. It ends at sunset.
+
+  - id: three-sisters
+    when: 2027-01-05 10:20
+    approved: false
+    clip: three-sisters.mp4
+    text: |-
+      I took the trees off three volcanoes.
+
+      This is Oregon's Three Sisters in USGS lidar. The wrinkles are old lava, and in a photo you'd never see most of it.
+
+      What mountain should I do next?
+    reply: |-
+      You can fly it yourself, live in your browser. There's a button that takes the trees off.
+
+      https://brooksgroves.com/three-sisters/
+    alt: >-
+      A 3D flight past South Sister, a volcano in Oregon. A line sweeps across and the forest disappears, leaving bare
+      laser-measured ground with wrinkled lava flows. It passes a snowy crater and a glacier, and ends with all three
+      peaks at sunset.
+
+  - id: la-soufriere
+    when: 2027-01-07 13:25
+    approved: false
+    clip: la-soufriere.mp4
+    text: |-
+      In April 2021, La Soufrière on Saint Vincent blew out most of its old lava dome. About 16,000 people got out, and the eruption killed nobody.
+
+      Here's the mountain before, the crater it left, and the green coming back.
+    reply: |-
+      The crater is a real USGS laser scan, flown the winter after. You can slide between before and after here:
+
+      https://brooksgroves.com/blog/la-soufriere-before-and-after-post.html
+    alt: >-
+      A 3D flight over La Soufrière, a volcano on Saint Vincent. A round lava dome sits inside the crater. Then the dome
+      gives way to a deep new crater with gray ash all around, and the slopes slowly turn green again.
+
+  - id: mono-lake
+    when: 2027-01-12 10:20
+    approved: false
+    clip: mono-lake.mp4
+    text: |-
+      Los Angeles started taking Mono Lake's creeks in 1941. By 1981 the lake was down about 45 feet and half its water was gone.
+
+      So I lifted out the missing part. It's the red slab.
+
+      It still has about 10 feet to go to reach the level the state set in 1994.
+    reply: |-
+      You can lift it yourself, or drag through every year since 1850.
+
+      https://brooksgroves.com/mono-lake/
+
+      The slab is stretched 60 times and the mountains 3 times, so you can see what's going on. Lake levels are from the Mono Basin Clearinghouse. The oldest ones are estimates.
+    alt: >-
+      A 3D map of Mono Lake, California. From 1941 to 1981 the water drops and a rust-colored ring of dry lake bed
+      appears. Then the lake lifts into the air with the lost water as a red slab on top.
+
+  # Thursday, January 14: the moon suit Article. The robot can't post Articles, so Brooks posts it by hand.
+
+  - id: mustique
+    when: 2027-01-21 13:25
+    approved: false
+    clip: mustique.mp4
+    text: |-
+      David Bowie went to Mustique to see Mick Jagger. The boat for the rest of his trip couldn't make it, so he was stuck there. He found a hillside he liked and built a house.
+
+      I've had worse travel delays.
+    reply: |-
+      You can fly it yourself, live in your browser. When the flight ends, hit Explore Mustique and wander.
+
+      https://brooksgroves.com/grenadines/
+
+      The coast, the hills and the buildings are where they really are. The light, clouds, trees and boats are made up.
+    alt: >-
+      A 3D flight low along the beaches and green hills of Mustique, a small Caribbean island, from daylight into
+      sunset, until the lights come on across the island.

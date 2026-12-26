@@ -10,3 +10,6 @@ google_auth
 __pycache__/
 render.log
 2026/.cache/
+
+# X robot clips come from the x-run-clips branch
+social/x-run/clips/

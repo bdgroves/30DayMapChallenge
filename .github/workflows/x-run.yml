@@ -5,10 +5,11 @@ name: X robot
 # A Claude scheduled task also starts it shortly before each slot.
 on:
   schedule:
-    - cron: "11,41 7-21 * * 2,4"
+    - cron: "11 14-22 * * 2,4"
   workflow_dispatch:
     inputs:
-      mode: {description: "plan, go or report", required: true, default: plan, type: choice, options: [plan, go, report]}
+      mode: {description: "plan, go or report", required: true, default: plan, type: choice, options: [plan, go, report, test]}
+      id: {description: "for test: which post", required: false, default: ""}
 
 permissions:
   contents: write
@@ -31,12 +32,14 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET || secrets.TWITTER_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN || secrets.TWITTER_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET || secrets.TWITTER_ACCESS_SECRET }}
-        run: python social/x-run/robot.py ${{ inputs.mode || 'go' }}
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode || 'go' }}
+          ID: ${{ inputs.id }}
+        run: python social/x-run/robot.py "$MODE" $ID
       - name: Remember what happened
         if: always()
         run: |
-          git add social/x-run/state.json social/x-run/history.json social/x-run/REPORT.md 2>/dev/null || true
           for f in state.json history.json REPORT.md; do [ -f social/x-run/$f ] && git add social/x-run/$f; done
           git diff --cached --quiet && exit 0
-          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "x robot: ${{ inputs.mode || 'go' }}"
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "x robot: update"
           for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
