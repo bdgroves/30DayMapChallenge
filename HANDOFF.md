@@ -17,6 +17,7 @@ Posts short clips for @bdgroves on the minute, only the ones marked `approved: t
 Run: Dec 29 (anoles) to Jan 7 (Dakar route), up to three a week at 10:20 am or 1:25 pm Pacific. Then one Dakar stage a day, Jan 8 to 22, each the day before it's raced. By hand: Mustique on Jan 8 (Bowie's 80th birthday, X and Bluesky) and the moon suit Article on Jan 26. Brooks approved the 13 daily Dakar posts on Dec 26 too. Report on Jan 26 (`mode=report`). Brooks approved the posts and turned it on Dec 26, for X and for Bluesky (same words and times). A Claude scheduled task, "X robot: start it on time", starts the workflow at 9:08 am Pacific (Tuesday to Thursday, and daily Jan 8 to 23) and holds a Dakar post if the race changed. The Dakar posts are time-sensitive: check the race every morning. Their distances come from the race's Supplementary Regulations of Dec 5, 2026; the Dakar pages on brooksgroves.com still show the older October ones.
 Only Brooks approves posts, in his own words. Clips are on branch `x-run-clips`. The words are also in his "X release kit" artifact; keep the two the same.
 Never script x.com itself; official API only.
+What's next (cycling, March to July): `social/x-run/PLAN.md`.
 
 ## To-do
 
