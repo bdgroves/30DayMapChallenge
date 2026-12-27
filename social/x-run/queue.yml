@@ -53,6 +53,28 @@ posts:
       laser-measured ground with wrinkled lava flows. It passes a snowy crater and a glacier, and ends with all three
       peaks at sunset.
 
+  - id: ruby-crest
+    when: 2027-01-04 13:25
+    approved: false          # waiting for Brooks to say yes to the words and the day
+    clip: ruby-crest.mp4
+    text: |-
+      This is Nevada.
+
+      36.7 miles along the top of the Ruby Mountains. In 2024 Cole Campbell ran the whole thing in 6 hours, 12 minutes.
+
+      I fastpacked it once. The record was safe.
+
+      Anybody else been up there? #RubyCrestTrail #trailrunning
+    reply: |-
+      You can fly the whole trail live in your browser, race the record holders, or put the ice-age glaciers back.
+
+      https://brooksgroves.com/ruby-flyover/
+    alt: >-
+      A 3D flight along the Ruby Crest Trail in Nevada, following one runner's glowing line through a day. It starts in
+      the dark at Harrison Pass, catches first light on pale ridges, passes Overland Lake with cliffs mirrored in the
+      water, runs a bare ridge at Wines Peak, crosses above deep blue Liberty Lake, drops into Lamoille Canyon, and ends
+      with the whole range at sunset.
+
   - id: la-soufriere
     when: 2027-01-05 10:20
     approved: true
