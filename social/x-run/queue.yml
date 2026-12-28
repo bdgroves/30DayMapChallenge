@@ -329,7 +329,7 @@ posts:
 
   - id: lower-salmon
     when: 2027-01-25 10:20
-    approved: false          # ready Dec 28, 2026, waiting for Brooks's yes
+    approved: true           # Brooks said yes on Dec 28, 2026
     clip: lower-salmon.mp4
     text: |-
       Did I fall out of the boat at Snowhole Rapid? I honestly can't remember.
