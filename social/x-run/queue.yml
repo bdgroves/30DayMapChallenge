@@ -14,7 +14,7 @@ reply_after_seconds: 45
 
 posts:
   - id: anoles
-    when: 2026-12-29 10:20
+    when: 2026-12-28 08:03   # moved up from Dec 29 at 10:20: Brooks asked for it now, as a first live test
     approved: true
     clip: anoles.mp4
     text: |-
