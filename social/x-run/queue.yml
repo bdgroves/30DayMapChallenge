@@ -55,7 +55,7 @@ posts:
 
   - id: ruby-crest
     when: 2027-01-04 13:25
-    approved: false          # waiting for Brooks to say yes to the words and the day
+    approved: true           # Brooks said yes on Dec 28, 2026
     clip: ruby-crest.mp4
     text: |-
       This is Nevada.
