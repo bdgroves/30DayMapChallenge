@@ -1,0 +1,16 @@
+# How each clip was made
+
+Working scripts, kept as they were on the day. Paths point at the workspace they ran in, so expect to change those first.
+The pattern is the same in every folder: step the live page frame by frame (`shoot.js`, `render*.js`), draw the titles (`ov*.js`),
+make the wind or music bed (`audio*.js`), and join it all with ffmpeg (`cut.py`, `build*.py`).
+
+| Folder | Clip |
+|---|---|
+| `anoles` | Guadeloupe anoles, from the live 3D map |
+| `three-sisters` | Three Sisters flight |
+| `mustique` | Mustique for Bowie's birthday (`app-detail.js` and `patch.py` are the sharper version of the Grenadines page used for filming) |
+| `la-soufriere` | La Soufrière before and after (`patch_vol.py`, `color_vol.py` and `fill.py` build the year-by-year volcano) |
+| `ruby-crest` | The Ruby Crest (the page itself is in `bdgroves/ruby-flyover`) |
+| `mono-lake`, `northern-lights`, `dakar.js` | already here |
+
+Finished clips wait on the side branch `x-run-clips`. Full copies are in Brooks's X release kit.
