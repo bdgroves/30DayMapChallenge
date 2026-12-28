@@ -327,4 +327,27 @@ posts:
     alt: >-
       An animated relief map of Stage 12 of the 2027 Dakar Rally. It opens on the whole route, then flies in as a yellow line makes a loop near Marrakech, with the snowy High Atlas to the south: 66 timed kilometers.
 
+  - id: lower-salmon
+    when: 2027-01-25 10:20
+    approved: false          # ready Dec 28, 2026, waiting for Brooks's yes
+    clip: lower-salmon.mp4
+    text: |-
+      Did I fall out of the boat at Snowhole Rapid? I honestly can't remember.
+
+      So I asked my watch. It says splash, not swim.
+
+      This is #Idaho's Lower Salmon, rebuilt from my GPS track and USGS #lidar.
+
+      Anybody else been down it?
+    reply: |-
+      You can ride all five days live in your browser. There's a button for June high water.
+
+      https://brooksgroves.com/salmon-river/
+
+      The canyon and the route are real. The waves, the boulders and the people are made up.
+    alt: >-
+      A 3D raft ride on Idaho's Lower Salmon River, seen from the back of a blue raft with four people in life vests. It
+      drops through white water between steep tan canyon walls. Then a man in a gray hat floats in calm green water, the
+      same rapid runs much higher, and the rafts drift out where the Salmon meets the Snake River.
+
   # The moon suit Article is posted by hand, on X only: the robot can't post Articles. Planned for January 26, after the race.
