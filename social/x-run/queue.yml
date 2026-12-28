@@ -34,6 +34,27 @@ posts:
       green one on a tiny wooded island, then a gray one, a yellow-throated one and others, each on its own island. Then
       the sea drains away and several of the islands turn into hills on one bigger island. It ends at sunset.
 
+  - id: northern-lights
+    when: 2026-12-29 10:20
+    approved: false          # waiting for Brooks's yes
+    clip: northern-lights.mp4
+    text: |-
+      Turn the sound on for this one.
+
+      Those chirps are real. A NASA probe picked them up in space at 12:22 am on March 2, 2017, in the same storm that was lighting up Iceland.
+
+      Two of us were standing under it. #Iceland
+    reply: |-
+      You can stand out there yourself, live in your browser. Drag to look around, and wear headphones.
+
+      https://brooksgroves.com/northern-lights/
+
+      The sky is rebuilt from that night's measurements. The crackles at the end are mine.
+    alt: >-
+      Two people in winter hats hold hands in the snow at night under green and pink northern lights. The view tilts up
+      until rays of light spread out from a point overhead. A strip shows a recording of radio chirps as they play. Then
+      the view comes back down to the two people.
+
   - id: three-sisters
     when: 2026-12-30 13:25
     approved: true
