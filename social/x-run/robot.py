@@ -193,6 +193,19 @@ def same(t: str) -> str:
     return re.sub(r"\W+", "", re.sub(r"https?://\S+", "", html.unescape(t)))[:60]
 
 
+def newest_version(tid: str) -> str:
+    """The id to reply to. X refuses a reply to an edited post and wants the last id in its edit history."""
+    try:
+        got = call("GET", f"/tweets/{tid}", params={"tweet.fields": "edit_history_tweet_ids"}).get("data", {})
+        ids = got.get("edit_history_tweet_ids") or []
+        if ids and ids[-1] != tid:
+            print(f"  that post was edited; replying to {ids[-1]}")
+            return ids[-1]
+    except Exception as e:  # noqa: BLE001
+        print("  couldn't read the edit history:", str(e)[:150])
+    return tid
+
+
 def already_there(uid: str, text: str) -> str | None:
     """Was this very post made in the last day, by the robot or by hand?"""
     since = (datetime.now(timezone.utc) - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -285,7 +298,7 @@ def finish(p, s, q) -> int:
             print(f"::error title={p['id']}: {name} failed::{e}")
             bad = 1
 
-    step("X link reply", "reply", lambda: {"reply": call("POST", "/tweets", json={"text": p["reply"].strip(), "reply": {"in_reply_to_tweet_id": d["post"]}})["data"]["id"]},
+    step("X link reply", "reply", lambda: {"reply": call("POST", "/tweets", json={"text": p["reply"].strip(), "reply": {"in_reply_to_tweet_id": newest_version(d["post"])}})["data"]["id"]},
          d.get("post") and d.get("by") != "hand" and p.get("reply") and p.get("x_reply", True))
     if on_bluesky(q, p):
         step("Bluesky", "bsky", lambda: sky_post(q, p), True)
