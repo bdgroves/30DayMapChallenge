@@ -393,3 +393,24 @@ posts:
       A 3D flight up Tasmania's Franklin River at dusk. A pale dam appears in a narrow gorge, and dark blue water
       fills the valley behind it until 32 square miles are covered. Then the lake drains away and the river runs free
       again. A thin copper line on the hills shows where the shore would have been.
+
+  - id: table-mountain
+    when: 2027-01-28 10:20
+    approved: true           # Brooks said yes on Dec 29, 2026
+    clip: table-mountain.mp4
+    text: |-
+      This ridge in California is shaped like a river, because it was one.
+
+      Ten million years ago lava filled the riverbed. The land around it wore away. The lava stayed put.
+
+      Real USGS elevation, near Jamestown. The old valley is my illustration. #Geology
+    reply: |-
+      You can spin it yourself, and slide back to when it was a river:
+      https://brooksgroves.com/tuolumne/table-mountain/
+
+      And here's the story, with the stretches of lava that seem to run uphill:
+      https://brooksgroves.com/blog/river-to-stone-post.html
+    alt: >-
+      A 3D view of Table Mountain, a long gold ridge winding between dark hills. It turns back into a blue river in a
+      green valley. Orange lava pours down the river, the hills wear away, and the view flies along the flat-topped
+      ridge as it is today.
