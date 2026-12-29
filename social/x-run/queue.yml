@@ -351,3 +351,24 @@ posts:
       same rapid runs much higher, and the rafts drift out where the Salmon meets the Snake River.
 
   # The moon suit Article is posted by hand, on X only: the robot can't post Articles. Planned for January 26, after the race.
+
+  - id: tasmania
+    when: 2027-01-27 13:25   # 8:25 on Thursday morning in Hobart
+    approved: true           # Brooks said yes on Dec 29, 2026
+    clip: tasmania.mp4
+    text: |-
+      In 1983 Tasmania's Franklin River came within one judge's vote of being a lake.
+
+      So I built the lake. This is the real valley, filled to the size they planned. Sound on, and you can hear the river go quiet.
+
+      Then it comes back. #Tasmania #FranklinRiver
+    reply: |-
+      You can fill the valley yourself here, and read about the lake they couldn't save.
+
+      https://brooksgroves.com/blog/tasmania-wilderness-post.html
+
+      The land is real satellite data, stretched about twice as tall. The dam is a sketch, and the colors and the river sound are mine.
+    alt: >-
+      A 3D flight up Tasmania's Franklin River at dusk. A pale dam appears in a narrow gorge, and dark blue water
+      fills the valley behind it until 32 square miles are covered. Then the lake drains away and the river runs free
+      again. A thin copper line on the hills shows where the shore would have been.
