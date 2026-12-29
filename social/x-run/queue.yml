@@ -7,7 +7,7 @@
 account: bdgroves
 bluesky: bdgroves.bsky.social
 paused: false              # Brooks said go on Dec 26, 2026, for the posts below
-min_hours_between: 6       # for Dec 29 only, Brooks asked for a second clip today. Back to 20 right after
+min_hours_between: 20
 wait_minutes: 330          # a run that starts this early waits for the exact minute
 late_limit_minutes: 90     # later than this, skip it and say so
 reply_after_seconds: 45
