@@ -7,7 +7,7 @@
 account: bdgroves
 bluesky: bdgroves.bsky.social
 paused: false              # Brooks said go on Dec 26, 2026, for the posts below
-min_hours_between: 20
+min_hours_between: 6       # for Dec 29 only, Brooks asked for a second clip today. Back to 20 right after
 wait_minutes: 330          # a run that starts this early waits for the exact minute
 late_limit_minutes: 90     # later than this, skip it and say so
 reply_after_seconds: 45
@@ -416,8 +416,8 @@ posts:
       ridge as it is today.
 
   - id: crotoxin
-    when: 2027-02-02 10:20
-    approved: true           # Brooks said yes on Dec 29, 2026. The page in the reply must be shared publicly first
+    when: 2026-12-29 14:14   # moved up from Feb 2: Brooks asked for it now, Dec 29
+    approved: true           # Brooks said yes on Dec 29, 2026
     clip: crotoxin.mp4
     text: |-
       Meet crotoxin, the main nerve toxin of the South American rattlesnake 🐍
@@ -425,12 +425,13 @@ posts:
       It's two proteins riding together. The red half does the damage. The blue half is its escort, harmless on its own.
 
       Made from the real crystal structure with the new Claude Science plugins.
-    reply: |-
-      Spin it yourself: https://claude.ai/artifact/2RNqykG9k28iXxoMVhkXXp
-
-      Fun bit: the snake has to snip the blue half into three pieces before the two halves fit together.
-
-      Structure: PDB 3R0L, Faure, Xu and Saul, 2011.
+    # The link reply is held until its page is shared publicly. Put these lines back, then run mode=go within 6 hours:
+    #reply: |-
+    #  Spin it yourself: https://claude.ai/artifact/2RNqykG9k28iXxoMVhkXXp
+    #
+    #  Fun bit: the snake has to snip the blue half into three pieces before the two halves fit together.
+    #
+    #  Structure: PDB 3R0L, Faure, Xu and Saul, 2011.
     alt: >-
       A protein slowly spinning on a dark background. The lower half is red ribbon coils and the upper half is blue,
       each inside a clear shell. Small gold and teal sticks mark the cutting site and the points where the two halves
