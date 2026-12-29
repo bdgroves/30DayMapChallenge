@@ -35,7 +35,7 @@ posts:
       the sea drains away and several of the islands turn into hills on one bigger island. It ends at sunset.
 
   - id: northern-lights
-    when: 2026-12-29 10:20
+    when: 2026-12-29 07:18   # moved up from 10:20: Brooks asked for it now, Dec 29
     approved: true           # Brooks liked it and said all set, Dec 28, 2026
     clip: northern-lights.mp4
     text: |-
