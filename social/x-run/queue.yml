@@ -415,6 +415,30 @@ posts:
       green valley. Orange lava pours down the river, the hills wear away, and the view flies along the flat-topped
       ridge as it is today.
 
+  - id: big-creek
+    when: 2027-02-02 10:20
+    approved: true           # Brooks said "Schedule it" on Dec 29, 2026
+    clip: big-creek.mp4
+    text: |-
+      My hometown creek goes months without any flow. Then one night in 2023 it came up four feet.
+
+      I rebuilt it from 1.3 million laser hits and real USGS readings.
+
+      That dark shape at the start is a pool. Water soaks up the laser. Sound on. #Groveland #lidar
+    reply: |-
+      Go stand in it. The water is live, and there's a flood button.
+      https://brooksgroves.com/big-creek/
+
+      How I made it:
+      https://brooksgroves.com/blog/big-creek-post.html
+
+      The real flood peaked in the dark, so I turned the lights up. The pool's bottom, the tree trunks and the sound are made up.
+    alt: >-
+      Tan laser dots on black show a hillside from above, with a long dark gap where a pool is. Green dots rise into trees
+      as the view drops to the bank. The dots turn into a dry, rocky creek bed. Leaves turn yellow, clear water fills the
+      pool, then a brown flood rises fast in the rain while a gage reading climbs from 3.09 to 7.43 feet. It ends on the
+      calm pool.
+
   - id: crotoxin
     when: 2026-12-29 14:14   # moved up from Feb 2: Brooks asked for it now, Dec 29
     approved: true           # Brooks said yes on Dec 29, 2026
