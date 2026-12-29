@@ -11,6 +11,7 @@ make the wind or music bed (`audio*.js`), and join it all with ffmpeg (`cut.py`,
 | `mustique` | Mustique for Bowie's birthday (`app-detail.js` and `patch.py` are the sharper version of the Grenadines page used for filming) |
 | `la-soufriere` | La Soufrière before and after (`patch_vol.py`, `color_vol.py` and `fill.py` build the year-by-year volcano) |
 | `tasmania` | The Franklin valley filling and draining (`bake.py` paints the real terrain, `page.html` is the 3D scene, `film.py` and `path.py` are the camera). The elevation and flood data are on the website repo's `tasmania-data` branch |
+| `crater-lake` | Crater Lake drained, Mount Mazama rebuilt, erupted and refilled (`bake.py` rebuilds the old mountain from the map's data, `page.html` is the 3D scene, `film.py` and `path.py` are the camera). The mountain's shape and the ash are a guess |
 | `ruby-crest` | The Ruby Crest (the page itself is in `bdgroves/ruby-flyover`) |
 | `mono-lake`, `northern-lights`, `dakar.js` | already here |
 
