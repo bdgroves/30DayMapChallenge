@@ -74,6 +74,27 @@ posts:
       laser-measured ground with wrinkled lava flows. It passes a snowy crater and a glacier, and ends with all three
       peaks at sunset.
 
+  - id: crater-lake
+    when: 2026-12-31 10:20   # moved up from Jan 28 at 10:20: Brooks asked on Dec 29 for it to follow the Three Sisters
+    approved: true
+    clip: crater-lake.mp4
+    text: |-
+      I pulled the plug on Crater Lake. Then I put the mountain back.
+
+      It stood about 12,000 feet high until some 7,700 years ago, when it blew, and the top fell in. Rain and snow filled the hole.
+
+      Sound on for this one. #CraterLake #Oregon
+    reply: |-
+      You can drain it yourself, live in your browser.
+
+      https://brooksgroves.com/crater-lake/
+
+      The land and the lake floor are real surveys, stretched 1.5 times taller. The old mountain and its ash are my best guess, and the sound is made up.
+    alt: >-
+      A 3D flight over Crater Lake, Oregon. The deep blue water drains away and shows hidden volcanoes on the
+      bottom. A snowy mountain rises in the hole, erupts in a tall column of ash and sinks out of sight. Then
+      the lake fills back up around Wizard Island.
+
   - id: ruby-crest
     when: 2027-01-04 13:25
     approved: true           # Brooks said yes on Dec 28, 2026
@@ -372,24 +393,3 @@ posts:
       A 3D flight up Tasmania's Franklin River at dusk. A pale dam appears in a narrow gorge, and dark blue water
       fills the valley behind it until 32 square miles are covered. Then the lake drains away and the river runs free
       again. A thin copper line on the hills shows where the shore would have been.
-
-  - id: crater-lake
-    when: 2027-01-28 10:20
-    approved: true
-    clip: crater-lake.mp4
-    text: |-
-      I pulled the plug on Crater Lake. Then I put the mountain back.
-
-      It stood about 12,000 feet high until some 7,700 years ago, when it blew, and the top fell in. Rain and snow filled the hole.
-
-      Sound on for this one. #CraterLake #Oregon
-    reply: |-
-      You can drain it yourself, live in your browser.
-
-      https://brooksgroves.com/crater-lake/
-
-      The land and the lake floor are real surveys, stretched 1.5 times taller. The old mountain and its ash are my best guess, and the sound is made up.
-    alt: >-
-      A 3D flight over Crater Lake, Oregon. The deep blue water drains away and shows hidden volcanoes on the
-      bottom. A snowy mountain rises in the hole, erupts in a tall column of ash and sinks out of sight. Then
-      the lake fills back up around Wizard Island.
