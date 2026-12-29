@@ -449,13 +449,12 @@ posts:
       It's two proteins riding together. The red half does the damage. The blue half is its escort, harmless on its own.
 
       Made from the real crystal structure with the new Claude Science plugins.
-    # The link reply is held until its page is shared publicly. Put these lines back, then run mode=go within 6 hours:
-    #reply: |-
-    #  Spin it yourself: https://claude.ai/artifact/2RNqykG9k28iXxoMVhkXXp
-    #
-    #  Fun bit: the snake has to snip the blue half into three pieces before the two halves fit together.
-    #
-    #  Structure: PDB 3R0L, Faure, Xu and Saul, 2011.
+    reply: |-
+      I wrote the whole story up, and you can spin the real structure in the page.
+
+      https://brooksgroves.com/blog/crotoxin-post.html
+
+      Two refugee chemists crystallized this in Sao Paulo in 1938, the first protein toxin anybody had. The blue half turns out to be a disarmed copy of the red one.
     alt: >-
       A protein slowly spinning on a dark background. The lower half is red ribbon coils and the upper half is blue,
       each inside a clear shell. Small gold and teal sticks mark the cutting site and the points where the two halves
