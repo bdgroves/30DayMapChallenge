@@ -460,6 +460,27 @@ posts:
       pool, then a brown flood rises fast in the rain while a gage reading climbs from 3.09 to 7.43 feet. It ends on the
       calm pool.
 
+  - id: tuolumne-watershed
+    when: 2027-02-04 13:25
+    approved: true           # Brooks said "sure do it" on Dec 30, 2026
+    clip: tuolumne-watershed.mp4
+    text: |-
+      This is the California county where I grew up. First its creeks, running downhill.
+
+      Then every big fire since 1950. Watch 2013.
+
+      31% of it has burned at least once, and more than a third of the creeks cross that ground. #TuolumneCounty #cartography
+    reply: |-
+      The three maps, and how I made them:
+      https://brooksgroves.com/blog/tuolumne-watershed-post.html
+
+      Terrain and streams from USGS, fires over 1,000 acres from CAL FIRE. I doubled the heights so the canyons show, and made up how each fire spreads.
+    alt: >-
+      A 3D block of Tuolumne County, California, gold foothills on the left and pale granite peaks on the right. Blue
+      creeks run down from the mountains and join into big rivers. The land goes dark and fires flare up year by year from 1950.
+      In 2013 the Rim Fire lights up the middle of the county. By 2026, 31 percent has burned. Creeks that cross burned
+      ground glow orange and yellow.
+
   - id: crotoxin
     when: 2026-12-29 14:14   # moved up from Feb 2: Brooks asked for it now, Dec 29
     approved: true           # Brooks said yes on Dec 29, 2026

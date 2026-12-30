@@ -14,6 +14,7 @@ make the wind or music bed (`audio*.js`), and join it all with ffmpeg (`cut.py`,
 | `crater-lake` | Crater Lake drained, Mount Mazama rebuilt, erupted and refilled (`bake.py` rebuilds the old mountain from the map's data, `page.html` is the 3D scene, `film.py` and `path.py` are the camera). The mountain's shape and the ash are a guess |
 | `crotoxin` | A rattlesnake toxin turning once (`scene.py` is the PyMOL scene, `layout.py` the titles, `render.py` the frames). The structure is RCSB PDB 3R0L with water and salts taken out |
 | `big-creek` | Big Creek from laser dots to dry rock to the 2023 flood (`dots.py` draws the laser points, `film.py` steps the live 3D page, `path.py` is the camera and the water's clock, `cut.py` grows the picture out of the dots). The page and its data are in the website repo's `big-creek/` and in `bdgroves/reel-1`; the laser points are kept privately |
+| `tuolumne-watershed` | Tuolumne County as a block of terrain: creeks running downhill, then every fire over 1,000 acres since 1950 (`scene.py` loads the USGS and CAL FIRE data and draws the 3D view itself, `film.py` is the clock, camera and titles; about 9 minutes to film). How each fire spreads is made up; the outlines and years are real |
 | `ruby-crest` | The Ruby Crest (the page itself is in `bdgroves/ruby-flyover`) |
 | `mono-lake`, `northern-lights`, `dakar.js` | already here |
 
