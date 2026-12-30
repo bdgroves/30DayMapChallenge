@@ -97,14 +97,20 @@ posts:
 
   - id: blotter-bee
     when: 2027-01-01 10:20   # New Year's Day
-    approved: true           # Brooks said yes on Dec 30, 2026
+    approved: true           # Brooks said yes on Dec 30, 2026 (new words and tip jar the same day)
     clip: blotter-the-bee.mp4   # © 2027 Brooks Groves, all rights reserved
     text: |-
-      Meet Blotter. She was born in a van at Red Rocks, she lives in Nederland, Colorado, and she calls the frisbee "the bee." 🥏
+      I got a new dog! Meet Blotter. She was born in a van at Red Rocks, she lives in Nederland, Colorado, and she calls the frisbee "the bee." 🥏
+
+      Not sure where I want to take her yet, but stay tuned for the further adventures.
 
       Sound on.
     reply: |-
-      Blotter is my character, and I'm writing her stories. They'll come out when they're ready. The film was made with ChatGPT and Runway.
+      Got an idea for where Blotter should go next? Reach out, I'd love to hear it.
+
+      I'm writing her stories, and the film was made with ChatGPT and Runway. We just need more credits. 😄
+
+      Tip jar: https://ko-fi.com/brooksgroves
     alt: >-
       An animated brown and white border collie with a daisy by her ear and a tie-dye bandanna leaps across a mountain
       meadow and catches an orange frisbee. She lands, sits up grinning, then looks off thoughtfully as captions show

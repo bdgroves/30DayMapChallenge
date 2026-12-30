@@ -446,7 +446,9 @@ def card(c, url):
     import requests
     from atproto import models
     try:
-        t = requests.get(url, timeout=40).text
+        r = requests.get(url, timeout=40)
+        r.raise_for_status()                                        # a "checking your browser" page must not become the box
+        t = r.text
         tags = {}
         for m in re.findall(r"<meta\b[^>]*>", t):                   # attributes come in any order
             at = {k.lower(): a or b for k, a, b in re.findall(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""", m)}
