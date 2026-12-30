@@ -95,6 +95,21 @@ posts:
       bottom. A snowy mountain rises in the hole, erupts in a tall column of ash and sinks out of sight. Then
       the lake fills back up around Wizard Island.
 
+  - id: blotter-bee
+    when: 2027-01-01 10:20   # New Year's Day
+    approved: true           # Brooks said yes on Dec 30, 2026
+    clip: blotter-the-bee.mp4   # © 2027 Brooks Groves, all rights reserved
+    text: |-
+      Meet Blotter. She was born in a van at Red Rocks, she lives in Nederland, Colorado, and she calls the frisbee "the bee." 🥏
+
+      Sound on.
+    reply: |-
+      Blotter is my character, and I'm writing her stories. They'll come out when they're ready. The film was made with ChatGPT and Runway.
+    alt: >-
+      An animated brown and white border collie with a daisy by her ear and a tie-dye bandanna leaps across a mountain
+      meadow and catches an orange frisbee. She lands, sits up grinning, then looks off thoughtfully as captions show
+      what she's thinking.
+
   - id: ruby-crest
     when: 2027-01-04 13:25
     approved: true           # Brooks said yes on Dec 28, 2026
