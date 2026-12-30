@@ -16,5 +16,5 @@ If one site has trouble, the other still goes, and the next run picks up whateve
 ## What the first report says (Dec 25, 2026)
 
 112 posts in 88 days. Video did best (median 478 views, pictures 190, text 60). All ten videos over 1,000 views went out on a weekday between 10 am and 4:10 pm Pacific. The evening ones stayed under 500.
-That isn't proof of a best hour: only 21 videos, and the biggest ones were also the first of their kind. So the calendar uses two slots, 10:20 am and 1:25 pm, to compare.
+That isn't proof of a best hour: only 21 videos, and the biggest ones were also the first of their kind. So the calendar uses two slots, 10:20 am and 1:25 pm, to compare. The Dakar posts are the exception: 7:20 am, mid-afternoon in Europe, because Brooks asked for them early (Dec 29). Two scheduled tasks start the robot: "X robot: start it on time" at 9:08 am, and "X robot: start the Dakar on time" at 5:41 am from Jan 7 to 22, which also checks the race news first.
 Posting less often did not clearly get more views per post. The best week had videos on four straight days, about 21 hours apart. When several went up on the same day, the last one usually sank. So: one a day. `x_reply: false` on a post keeps its link reply off X, where a post with a link costs 20 cents.
