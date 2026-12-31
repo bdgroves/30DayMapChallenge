@@ -97,7 +97,7 @@ posts:
 
   - id: blotter-bee
     when: 2027-01-01 10:20   # New Year's Day
-    approved: true           # Brooks said yes on Dec 30, 2026 (new words and tip jar the same day)
+    approved: false          # held: on Dec 31, 2026 Brooks said to start on Monday, Jan 4. Needs a new day and his OK (he had approved the words on Dec 30)
     clip: blotter-the-bee.mp4   # © 2027 Brooks Groves, all rights reserved
     text: |-
       I got a new dog! Meet Blotter. She was born in a van at Red Rocks, she lives in Nederland, Colorado, and she calls the frisbee "the bee." 🥏
@@ -392,7 +392,7 @@ posts:
       drops through white water between steep tan canyon walls. Then a man in a gray hat floats in calm green water, the
       same rapid runs much higher, and the rafts drift out where the Salmon meets the Snake River.
 
-  # The moon suit Article is posted by hand, on X only: the robot can't post Articles. Planned for January 26, after the race.
+  # The moon suit Article (planned by hand for January 26) is dropped: Brooks, Dec 31, 2026.
 
   - id: tasmania
     when: 2027-01-27 13:25   # 8:25 on Thursday morning in Hobart
